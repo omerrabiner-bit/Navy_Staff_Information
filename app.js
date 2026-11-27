@@ -161,6 +161,20 @@
   document.getElementById('tbTitle').addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
   syncTopbar();
 
+  // ===== שער עם עומק (פרלקסה) בדף הבית =====
+  // כותבים רק את מרחק הגלילה למשתנה ‎--py; התנועה עצמה מוגדרת ב-CSS (רק בדף הבית, וכבויה כשמבקשים להפחית תנועה)
+  var pxReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null, pxTick = false, pxLast = -1;
+  function syncParallax(){
+    pxTick = false;
+    var y = (pxReduce && pxReduce.matches) ? 0 : Math.max(0, Math.min(window.scrollY || 0, headerEl.offsetHeight));
+    y = Math.round(y);
+    if(y === pxLast) return;
+    pxLast = y;
+    document.documentElement.style.setProperty('--py', y);
+  }
+  window.addEventListener('scroll', function(){ if(!pxTick){ pxTick = true; requestAnimationFrame(syncParallax); } }, {passive:true});
+  syncParallax();
+
   document.querySelectorAll('nav a').forEach(function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); go(a.dataset.page); closeDrawer(); });
   });

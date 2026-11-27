@@ -804,6 +804,17 @@
 
   @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important} }
 
+  /* ===== שער עם עומק (פרלקסה) בדף הבית: ‎--py הוא מרחק הגלילה, מחושב ב-app.js ===== */
+  html[data-nav="news"] .hero-bg{transform:translateY(calc(var(--py, 0) * .5px)) scale(calc(1 + var(--py, 0) * .0006)); will-change:transform}
+  html[data-nav="news"] .brand,
+  html[data-nav="news"] .hdr-row{transform:translateY(calc(var(--py, 0) * .3px)); opacity:calc(1 - var(--py, 0) / 220)}
+  html[data-nav="news"] .w1{translate:0 calc(var(--py, 0) * .18px)}
+  html[data-nav="news"] .w2{translate:0 calc(var(--py, 0) * .09px)}
+  @media (prefers-reduced-motion: reduce){
+    html[data-nav="news"] .hero-bg, html[data-nav="news"] .brand, html[data-nav="news"] .hdr-row{transform:none; opacity:1}
+    html[data-nav="news"] .w1, html[data-nav="news"] .w2{translate:none}
+  }
+
   /* ===== עמוד מדיניות השיבוצים: רשימת נושאים בצד ימין + כרטיס נושא ===== */
   #assign-policy{--accent:var(--c-orders)}
   /* רשימת נושאים נפתחת: מספר, כותרת ושורת תקציר. אפשר לפתוח כמה יחד */
@@ -2752,6 +2763,6 @@
 </div>
 
 <!-- כל הקוד של האתר נמצא ב-app.js (נדרש בגלל מדיניות האבטחה שבראש הדף) -->
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
