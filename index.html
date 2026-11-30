@@ -379,8 +379,15 @@
   .page-head .ic svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
   .page-head h2{margin:0; font-size:var(--fs-lg); font-weight:800; line-height:1.3}
   .page-head p{margin:0; color:var(--muted); font-size:var(--fs-sm)}
-  .page-head p.pg-note{margin:4px 0 0; color:#dd3333; font-weight:600; line-height:1.5}
-  .is-dark .page-head p.pg-note{color:var(--c-warn)}
+  /* כרטיס אזהרה נפרד מתחת לכרטיס הכותרת */
+  .card.pg-warn{
+    display:flex; align-items:flex-start; gap:12px; margin:calc(-1 * var(--s1)) 0 var(--s3);
+    padding:12px var(--s2); border:1px solid var(--c-warn); border-inline-start-width:4px;
+    color:var(--c-warn);
+  }
+  .card.pg-warn svg{width:24px; height:24px; flex:none; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+  .card.pg-warn:active{transform:none}
+  .card.pg-warn p{margin:0; font-size:var(--fs-sm); font-weight:600; line-height:1.5}
 
   #news{--accent:var(--c-news)}
   #plans{--accent:var(--c-plans)}
@@ -680,7 +687,7 @@
   .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:var(--s1); margin:0 4px 12px}
   .sec-head h2{margin:0; font-family:var(--font-head); font-size:var(--fs-lg); font-weight:700; line-height:1.3}
   .sec-count{font-size:var(--fs-xs); color:var(--muted); font-weight:500}
-  details.msg + .sec-head{margin-top:var(--s4)}
+  details.msg + .sec-head, .tiles.qa-port + .sec-head{margin-top:var(--s4)}
   /* ההודעה החדשה ביותר: מודגשת, עם תקציר */
   details.msg.lead summary h3{font-size:var(--fs-lg); line-height:1.4}
   .msg-excerpt{
@@ -906,11 +913,23 @@
   }
   .is-dark .gc-num.today{color:#06101d}
   .gc-bar{
-    pointer-events:none; z-index:1; align-self:center; height:18px; margin:1px 1px; padding:0 6px;
+    cursor:pointer; z-index:1; align-self:center; height:18px; margin:1px 1px; padding:0 6px;
     border-radius:6px; background:var(--tc); color:var(--t-on);
     font-size:var(--fs-xs); font-weight:600; line-height:18px;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
+  /* לחיצה על פס אירוע: בועה עם השם המלא */
+  #gcWeeks{position:relative}
+  .gc-tip{
+    position:absolute; z-index:5; width:max-content; max-width:min(260px, 100%);
+    padding:12px var(--s2); background:var(--card); color:var(--text);
+    border:1px solid var(--line); border-inline-start:6px solid var(--tc); border-radius:var(--r-sm);
+    box-shadow:0 8px 24px rgba(6,26,51,.22); animation:fadein .15s ease both;
+  }
+  .gc-tip strong{display:block; font-size:var(--fs-sm); font-weight:700; line-height:1.45}
+  .gc-tip span{display:block; font-size:var(--fs-xs); color:var(--muted); margin-top:2px}
+  .is-dark .gc-tip{box-shadow:0 8px 24px rgba(0,0,0,.5)}
+  @media (prefers-reduced-motion: reduce){ .gc-tip{animation:none} }
   .gc-bar.cont-s{border-start-start-radius:0; border-end-start-radius:0}
   .gc-bar.cont-e{border-start-end-radius:0; border-end-end-radius:0}
   .gc-dots{pointer-events:none; z-index:1; align-self:end; justify-self:center; display:flex; gap:3px; padding-bottom:6px}
@@ -958,6 +977,32 @@
   <!-- ===== הודעות ===== -->
   <section class="page" id="news" data-updated="2026-11-14" data-title="דף הבית">
     <h1 class="sr-only">מחלקת סגל, חיל הים – דף הבית</h1>
+    <div class="sec-head">
+      <h2>גישה מהירה</h2>
+    </div>
+    <div class="tiles qa-port">
+      <a class="tile" href="#plans" data-goto="plans">
+        <span class="t-ic"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg></span>
+        <span class="t-name">תוכניות שירות</span>
+        <span class="t-sub">מסלולים לפי קטגוריה</span>
+      </a>
+      <a class="tile" href="#orders" data-goto="orders">
+        <span class="t-ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>
+        <span class="t-name">פקודות ונהלים</span>
+        <span class="t-sub">הנהלים הרלוונטיים</span>
+      </a>
+      <a class="tile" href="#edu" data-goto="edu">
+        <span class="t-ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg></span>
+        <span class="t-name">השכלה והעשרה</span>
+        <span class="t-sub">לימודים ותוכניות</span>
+      </a>
+      <a class="tile" href="#gantt" data-goto="gantt">
+        <span class="t-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h6M11 17h6"/></svg></span>
+        <span class="t-name">גאנט אירועים</span>
+        <span class="t-sub">לוח אירועים לפי נושא</span>
+      </a>
+    </div>
+
     <div class="sec-head">
       <h2>עדכונים אחרונים</h2>
       <span class="sec-count" id="newsCount"></span>
@@ -1018,38 +1063,17 @@
       </div>
     </details>
 
-    <div class="sec-head">
-      <h2>גישה מהירה</h2>
-    </div>
-    <div class="tiles qa-port">
-      <a class="tile" href="#plans" data-goto="plans">
-        <span class="t-ic"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg></span>
-        <span class="t-name">תוכניות שירות</span>
-        <span class="t-sub">מסלולים לפי קטגוריה</span>
-      </a>
-      <a class="tile" href="#orders" data-goto="orders">
-        <span class="t-ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>
-        <span class="t-name">פקודות ונהלים</span>
-        <span class="t-sub">הנהלים הרלוונטיים</span>
-      </a>
-      <a class="tile" href="#edu" data-goto="edu">
-        <span class="t-ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg></span>
-        <span class="t-name">השכלה והעשרה</span>
-        <span class="t-sub">לימודים ותוכניות</span>
-      </a>
-      <a class="tile" href="#gantt" data-goto="gantt">
-        <span class="t-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h6M11 17h6"/></svg></span>
-        <span class="t-name">גאנט אירועים</span>
-        <span class="t-sub">לוח אירועים לפי נושא</span>
-      </a>
-    </div>
   </section>
 
   <!-- ===== תוכניות שירות ===== -->
   <section class="page" id="plans" data-updated="2026-11-11">
     <div class="page-head">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg></div>
-      <div><h2>תוכניות שירות</h2><p>בחרו קטגוריה לפירוט התוכניות</p><p class="pg-note">פירוט התוכניות ללא חשיפת מידע מסווג, למידע משלים פנה לגורמי המשא״ן ביחידתך</p></div>
+      <div><h2>תוכניות שירות</h2><p>בחרו קטגוריה לפירוט התוכניות</p></div>
+    </div>
+    <div class="card pg-warn" role="note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.6v.1"/></svg>
+      <p>פירוט התוכניות ללא חשיפת מידע מסווג, למידע משלים פנה לגורמי המשא״ן ביחידתך</p>
     </div>
     <div class="acc-list">
       <details class="card acc" id="plan-ofek">
@@ -2763,6 +2787,6 @@
 </div>
 
 <!-- כל הקוד של האתר נמצא ב-app.js (נדרש בגלל מדיניות האבטחה שבראש הדף) -->
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

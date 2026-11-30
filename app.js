@@ -53,6 +53,16 @@
     return pages.filter(function(p){ return p.id === navId || p.dataset.parent === navId; })
                 .map(function(p){ return p.dataset.updated || ''; }).sort().pop() || '';
   }
+  // ספירת כניסות לאתר (פעם אחת בכל פתיחה). מבקר שכבר נכנס לפני השינוי נספר ככניסה שנייה
+  var visits = store('visits');
+  try{
+    if(!sessionStorage.getItem('visitCounted')){
+      visits = (visits || (store('seenPages') ? 1 : 0)) + 1;
+      store('visits', visits);
+      sessionStorage.setItem('visitCounted', '1');
+    }
+  }catch(err){}
+  visits = visits || 1;
   var seen = store('seenPages') || {};
   document.querySelectorAll('nav a').forEach(function(a){
     var dot = document.createElement('span'); dot.className = 'dot'; a.appendChild(dot);
@@ -382,21 +392,32 @@
       setTimeout(open, 200);
     });
 
-    // הודעה חד-פעמית בכל פתיחה של האתר (לא מוצגת למי שכבר פתח אותו ממסך הבית)
-    var banner = document.getElementById('a2hs'), bannerT;
+    // הודעה רק בדף הבית, רק בכניסה הראשונה לאתר, ולא מוצגת שוב אחרי שנסגרה
+    var banner = document.getElementById('a2hs'), bannerT, bannerWait, bannerShown = false;
     function hideBanner(){
+      clearTimeout(bannerWait);
+      if(banner.hidden) return;
       banner.classList.remove('show'); clearTimeout(bannerT);
       setTimeout(function(){ banner.hidden = true; }, 350);
     }
-    if(!standalone){
-      setTimeout(function(){
+    function dismissBanner(){ store('a2hsDone', true); hideBanner(); }
+    function maybeBanner(){
+      if(root.dataset.nav !== 'news'){ hideBanner(); return; }
+      if(standalone || bannerShown || visits > 1 || store('a2hsDone')) return;
+      clearTimeout(bannerWait);
+      bannerWait = setTimeout(function(){
+        if(root.dataset.nav !== 'news') return;
+        bannerShown = true;
         banner.hidden = false;
         requestAnimationFrame(function(){ requestAnimationFrame(function(){ banner.classList.add('show'); }); });
         bannerT = setTimeout(hideBanner, 15000);           // נעלמת לבד אחרי 15 שניות
       }, 1500);
     }
-    document.getElementById('a2hsX').addEventListener('click', hideBanner);
-    document.getElementById('a2hsGo').addEventListener('click', function(){ hideBanner(); open(); });
+    maybeBanner();
+    // מעבר לעמוד אחר מסתיר את ההודעה; חזרה לדף הבית בכניסה הראשונה מציגה אותה (אם עוד לא הוצגה)
+    new MutationObserver(maybeBanner).observe(root, {attributes: true, attributeFilter: ['data-nav']});
+    document.getElementById('a2hsX').addEventListener('click', dismissBanner);
+    document.getElementById('a2hsGo').addEventListener('click', function(){ dismissBanner(); open(); });
     document.getElementById('sheetClose').addEventListener('click', close);
     sheet.addEventListener('click', function(e){ if(e.target === sheet) close(); });
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
@@ -543,6 +564,7 @@
     function el(tag, cls, txt){ var x = document.createElement(tag); if(cls) x.className = cls; if(txt != null) x.textContent = txt; return x; }
 
     function render(){
+      hideTip();
       titleEl.textContent = MONTHS[view.getMonth()] + ' ' + view.getFullYear();
       weeksBox.textContent = '';
       var evs = visible();
@@ -585,6 +607,7 @@
         bars.forEach(function(br){
           var bar = el('span', 'gc-bar' + (br.cs ? ' cont-s' : '') + (br.ce ? ' cont-e' : ''), br.b > br.a ? br.ev.title : '');
           bar.dataset.topic = br.ev.topic; bar.setAttribute('aria-hidden', 'true');
+          bar.evData = br.ev;
           bar.style.gridColumn = (br.a + 1) + ' / ' + (br.b + 2);
           bar.style.gridRow = br.lane + 2;
           week.appendChild(bar);
@@ -610,7 +633,31 @@
       });
     }
 
+    // לחיצה על פס אירוע: בועה עם השם המלא, התאריכים והנושא
+    var tip = null;
+    function hideTip(){ if(tip){ tip.remove(); tip = null; } }
+    function showTip(bar){
+      hideTip();
+      var ev = bar.evData;
+      tip = el('div', 'gc-tip'); tip.dataset.topic = ev.topic; tip.setAttribute('role', 'tooltip');
+      tip.appendChild(el('strong', null, ev.title));
+      tip.appendChild(el('span', null, short(parse(ev.s)) + '–' + short(parse(ev.e)) + ' · ' + (topicName[ev.topic] || '')));
+      weeksBox.appendChild(tip);
+      var box = weeksBox.getBoundingClientRect(), r = bar.getBoundingClientRect();
+      var w = tip.offsetWidth, h = tip.offsetHeight;
+      var left = (r.left + r.width / 2) - box.left - w / 2;
+      left = Math.max(0, Math.min(left, box.width - w));
+      var top = r.top - box.top - h - 6;
+      if(top < 0) top = r.bottom - box.top + 6;        // אין מקום מעל – מציגים מתחת לפס
+      tip.style.left = left + 'px'; tip.style.top = top + 'px';
+    }
+    document.addEventListener('click', function(e){ if(tip && !e.target.closest('.gc-bar, .gc-tip')) hideTip(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') hideTip(); });
+
     weeksBox.addEventListener('click', function(e){
+      var bar = e.target.closest('.gc-bar');
+      if(bar){ if(tip && tip.bar === bar){ hideTip(); } else { showTip(bar); tip.bar = bar; } return; }
+      if(e.target.closest('.gc-tip')){ hideTip(); return; }
       var b = e.target.closest('.gc-day'); if(!b) return;
       selKey = b.dataset.key;
       var d = parse(selKey);
