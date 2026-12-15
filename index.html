@@ -2786,7 +2786,16 @@
     <!-- כל משרה היא li אחד. כמה ערכים באותו שדה מופרדים בפסיק. הערכים המותרים מוגדרים ב-GROUPS שב-app.js.
          מבנה: li עם data-id="job-..." data-unit data-when data-pop data-keva data-rank data-base data-level data-ramad,
          ובתוכו strong (שם התפקיד) ו-ul (דרישות הסף, li לכל דרישה) -->
-    <ul id="jobsData" hidden></ul>
+    <ul id="jobsData" hidden>
+      <!-- משרת הדגמה: למחוק כשעולה המשרה האמיתית הראשונה. data-demo = לא נספרת בפס שבדף הבית -->
+      <li data-demo data-id="job-demo" data-unit="יחידה לדוגמה" data-when="קיץ 2027" data-pop="קצינים,נגדים" data-keva="ראשוני,מובהק" data-rank="סגן–סרן,רס״ר" data-base="פתוח" data-level="ב׳" data-ramad="סגל מבצעי">
+        <strong>רכז/ת הדרכה (משרה לדוגמה)</strong>
+        <ul>
+          <li>בוגר/ת קורס רלוונטי (דוגמה)</li>
+          <li>תואר אקדמי – יתרון (דוגמה)</li>
+        </ul>
+      </li>
+    </ul>
   </section>
 
 </main>
@@ -2944,6 +2953,6 @@
 </div>
 
 <!-- כל הקוד של האתר נמצא ב-app.js (נדרש בגלל מדיניות האבטחה שבראש הדף) -->
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>

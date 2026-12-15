@@ -78,7 +78,8 @@
 
     var n = document.getElementById('jobsHomeCount');
     function many(k){ return k === 1 ? 'משרה אחת' : k + ' משרות'; }
-    if(n) n.textContent = jobs.length ? many(jobs.length) : 'בקרוב';
+    var real = data.querySelectorAll('li[data-id]:not([data-demo])').length;   // משרת הדגמה לא נספרת בדף הבית
+    if(n) n.textContent = real ? many(real) : 'בקרוב';
     document.getElementById('jobsNone').hidden = jobs.length > 0;
     if(!jobs.length) return;                             // אין משרות: בלי סינון ובלי בחירת תצוגה
     document.getElementById('jobsUi').hidden = false;
