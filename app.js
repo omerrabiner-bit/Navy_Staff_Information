@@ -12,6 +12,148 @@
   }
   var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
 
+  // ===== משרות פתוחות: נבנות מהרשימה ul#jobsData. חייב לרוץ לפני show(), כדי שקישור ישיר למשרה יעבוד =====
+  (function(){
+    var data = document.getElementById('jobsData'), list = document.getElementById('jobsList');
+    if(!data || !list) return;
+    // key = שם ה-data ברשימה. סדר הערכים כאן הוא הסדר בחלון הסינון. יחידות נאספות מהמשרות עצמן
+    var GROUPS = [
+      {key:'pop',   label:'אוכלוסייה',          opts:['קצינים','נגדים']},
+      {key:'keva',  label:'סוג קבע',            opts:['ראשוני','מובהק']},
+      {key:'rank',  label:'דרגה',               opts:['סגן–סרן','רס״ן','סא״ל','רס״ל','רס״ר','רס״מ','רס״ב']},
+      {key:'when',  label:'מועד איוש',          opts:['מיידי','חורף 2027','קיץ 2027']},
+      {key:'unit',  label:'בסיס / יחידה',       opts:null},
+      {key:'base',  label:'סוג בסיס',           opts:['פתוח','סגור']},
+      {key:'level', label:'רמת פעילות',         opts:['א׳ פלוס','א׳','ב׳','ג׳','דק׳']},
+      {key:'ramad', label:'רמ״ד רלוונטי לפנייה', opts:['סגל טכנולוגי ותומכ״ל','סגל מבצעי','ליבה','נגדים']}
+    ];
+    var MAIL = 'segelnavy@gmail.com';
+    var IC = {
+      chev:'<path d="M6 9l6 6 6-6"/>', x:'<path d="M7 7l10 10M17 7L7 17"/>',
+      mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+      share:'<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/>'
+    };
+    function el(tag, cls, txt){ var x = document.createElement(tag); if(cls) x.className = cls; if(txt != null) x.textContent = txt; return x; }
+    function icon(n){ var t = document.createElement('span'); t.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + '</svg>'; return t.firstChild; }
+    function split(v){ return (v || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean); }
+
+    var jobs = Array.prototype.slice.call(data.children).map(function(li){
+      var j = {id:li.dataset.id, title:li.querySelector('strong').textContent, req:li.querySelectorAll('ul li')};
+      GROUPS.forEach(function(g){ j[g.key] = split(li.dataset[g.key]); });
+      j.el = build(j);
+      list.appendChild(j.el);
+      return j;
+    });
+
+    function build(j){
+      var d = el('details', 'jb'), s = el('summary'), h = el('div', 'jb-h'), t = el('div'), c = el('span', 'chev');
+      d.id = j.id;
+      function txt(k){ return j[k].join(', '); }
+      t.appendChild(el('h3', '', j.title));
+      t.appendChild(el('p', 'jb-unit', txt('unit')));
+      t.appendChild(el('p', 'jb-mini', txt('unit') + ' · ' + txt('when')));
+      t.appendChild(el('p', 'jb-mini', txt('pop') + ' · ' + txt('rank')));
+      c.appendChild(icon('chev')); h.appendChild(t); h.appendChild(c); s.appendChild(h);
+      var dl = el('dl', 'jb-facts');
+      [['מועד איוש', txt('when')], ['מיועד ל', txt('pop') + ' · ' + txt('keva')], ['דרגה', txt('rank')],
+       ['סוג בסיס', txt('base')], ['רמת פעילות', txt('level')], ['רמ״ד רלוונטי לפנייה', txt('ramad')]].forEach(function(f){
+        var box = el('div'); box.appendChild(el('dt', '', f[0])); box.appendChild(el('dd', '', f[1])); dl.appendChild(box);
+      });
+      s.appendChild(dl); d.appendChild(s);
+      var m = el('div', 'jb-more');
+      if(j.req.length){
+        var ul = el('ul');
+        j.req.forEach(function(r){ ul.appendChild(el('li', '', r.textContent)); });
+        m.appendChild(el('h4', '', 'דרישות סף')); m.appendChild(ul);
+      }
+      m.appendChild(el('p', 'jb-warn', 'נא לשלוח הודעות ללא פרטים מסווגים'));
+      var act = el('div', 'jb-act'), a = el('a'), b = el('button');
+      a.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('משרה: ' + j.title + ' – לידי רמ״ד ' + txt('ramad'));
+      a.appendChild(icon('mail')); a.appendChild(document.createTextNode('פנייה במייל'));
+      b.type = 'button'; b.dataset.share = j.id; b.dataset.title = 'משרה פתוחה: ' + j.title;   // הלחיצה מטופלת בקוד השיתוף הכללי
+      b.appendChild(icon('share')); b.appendChild(document.createTextNode('שיתוף'));
+      act.appendChild(a); act.appendChild(b); m.appendChild(act); d.appendChild(m);
+      return d;
+    }
+
+    var n = document.getElementById('jobsHomeCount');
+    function many(k){ return k === 1 ? 'משרה אחת' : k + ' משרות'; }
+    if(n) n.textContent = jobs.length ? many(jobs.length) : 'בקרוב';
+    document.getElementById('jobsNone').hidden = jobs.length > 0;
+    if(!jobs.length) return;                             // אין משרות: בלי סינון ובלי בחירת תצוגה
+    document.getElementById('jobsUi').hidden = false;
+
+    // --- מעבר בין כרטיסיות לרשימה ---
+    var views = document.querySelectorAll('#jobs [data-view]');
+    views.forEach(function(b){
+      b.addEventListener('click', function(){
+        list.className = 'v-' + b.dataset.view;
+        views.forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      });
+    });
+
+    // --- סינון: בתוך קטגוריה מספיק ערך אחד, ובין קטגוריות כולן חייבות להתאים ---
+    var sheet = document.getElementById('jobsSheet'), body = document.getElementById('jobsGroups'), openBtn = document.getElementById('jobsFilter');
+    var showBtn = document.getElementById('jobsShow'), active = document.getElementById('jobsActive'), badge = openBtn.querySelector('b');
+    var chips = [];
+    GROUPS.forEach(function(g){
+      var opts = g.opts || jobs.reduce(function(a, j){ return a.concat(j[g.key].filter(function(v){ return a.indexOf(v) < 0; })); }, []).sort();
+      var f = el('fieldset', 'jb-grp'), box = el('div');
+      f.appendChild(el('legend', '', g.label));
+      opts.forEach(function(v){
+        var b = el('button', 'jb-chip', v), c = {key:g.key, label:g.label, val:v, on:false, btn:b};
+        b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function(){ c.on = !c.on; apply(); });
+        chips.push(c); box.appendChild(b);
+      });
+      f.appendChild(box); body.appendChild(f);
+    });
+    function apply(){
+      var on = chips.filter(function(c){ return c.on; }), shown = 0;
+      jobs.forEach(function(j){
+        var ok = GROUPS.every(function(g){
+          var sel = on.filter(function(c){ return c.key === g.key; });
+          return !sel.length || sel.some(function(c){ return j[g.key].indexOf(c.val) > -1; });
+        });
+        j.el.hidden = !ok; if(ok) shown++;
+      });
+      chips.forEach(function(c){ c.btn.setAttribute('aria-pressed', c.on ? 'true' : 'false'); });
+      active.textContent = '';
+      on.forEach(function(c){
+        var b = el('button', 'jb-chip', (c.key === 'level' ? 'רמה ' : c.key === 'base' ? 'בסיס ' : '') + c.val);
+        b.type = 'button'; b.setAttribute('aria-label', 'הסרת סינון: ' + c.label + ' ' + c.val); b.appendChild(icon('x'));
+        b.addEventListener('click', function(){ c.on = false; apply(); openBtn.focus({preventScroll:true}); });
+        active.appendChild(b);
+      });
+      badge.hidden = !on.length; badge.textContent = on.length;
+      document.getElementById('jobsCount').textContent = on.length ? 'מוצגות ' + shown + ' מתוך ' + many(jobs.length) : many(jobs.length);
+      showBtn.textContent = shown ? 'הצגת ' + many(shown) : 'אין משרות מתאימות';
+      document.getElementById('jobsNoMatch').hidden = shown > 0;
+      list.hidden = !shown;
+    }
+    function toggle(open){
+      sheet.classList.toggle('open', open); sheet.setAttribute('aria-hidden', open ? 'false' : 'true');
+      openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.documentElement.classList.toggle('jb-lock', open);
+      (open ? document.getElementById('jobsClose') : openBtn).focus({preventScroll:true});
+    }
+    openBtn.addEventListener('click', function(){ toggle(true); });
+    showBtn.addEventListener('click', function(){ toggle(false); });
+    document.getElementById('jobsClose').addEventListener('click', function(){ toggle(false); });
+    document.getElementById('jobsClear').addEventListener('click', function(){ chips.forEach(function(c){ c.on = false; }); apply(); });
+    sheet.addEventListener('click', function(e){ if(e.target === sheet) toggle(false); });
+    document.addEventListener('keydown', function(e){
+      if(!sheet.classList.contains('open')) return;
+      if(e.key === 'Escape') toggle(false);
+      if(e.key === 'Tab'){                               // המיקוד נשאר בתוך החלון
+        var f = sheet.querySelectorAll('button'), first = f[0], last = f[f.length - 1];
+        if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
+    apply();
+  })();
+
   // תאריך עדכון בכותרת של כל עמוד
   var updIcon = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
   pages.forEach(function(p){
@@ -74,7 +216,7 @@
       a.classList.toggle('has-new', !!isNew && id !== activeNav);
     });
     var anyNew = !!document.querySelector('nav a.has-new');
-    document.querySelectorAll('a.tile').forEach(function(t){
+    document.querySelectorAll('a.tile, a.qa-wide').forEach(function(t){
       var link = document.querySelector('nav a[data-page="' + t.dataset.goto + '"]');
       t.classList.toggle('has-new', !!(link && link.classList.contains('has-new')));
     });
