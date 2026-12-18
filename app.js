@@ -320,7 +320,7 @@
     if(show === topbar.classList.contains('show')) return;
     topbar.classList.toggle('show', show);
     topbar.setAttribute('aria-hidden', show ? 'false' : 'true');
-    topbar.querySelectorAll('button').forEach(function(b){ b.tabIndex = show ? 0 : -1; });
+    topbar.querySelectorAll('button, a').forEach(function(b){ b.tabIndex = show ? 0 : -1; });
   }
   window.addEventListener('scroll', syncTopbar, {passive:true});
   window.addEventListener('resize', syncTopbar);

@@ -80,6 +80,22 @@
   /* שורת "עודכן לאחרונה" + כפתור הוספה למסך הבית */
   .hdr-row{position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:var(--s1); margin-top:var(--s2); flex-wrap:nowrap}
   .hdr-row .updated{margin-top:0}
+  /* כפתור דף הבית: בסוף שורת "עודכן", ובדיוק מתחת לכפתור יום/לילה (אותו רוחב ואותו ריווח מהצד) */
+  .home-btn{
+    flex:none; width:44px; height:44px; border-radius:50%; display:grid; place-items:center;
+    color:#fff; text-decoration:none; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22);
+    transition:transform .15s ease, background .2s ease;
+  }
+  .home-btn:active, .tb-home:active{transform:scale(.92)}
+  .home-btn svg, .tb-home svg{width:21px; height:21px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+  /* כפתור דף הבית בפס העליון */
+  .tb-home{
+    flex:none; width:44px; height:44px; border-radius:var(--r-sm); display:grid; place-items:center;
+    color:#fff; text-decoration:none; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18);
+    transition:transform .15s ease;
+  }
+  /* בדף הבית עצמו אין צורך בכפתור */
+  html[data-nav="news"] .home-btn, html[data-nav="news"] .tb-home{display:none}
   .install-btn{
     white-space:nowrap; flex:none;
     display:inline-flex; align-items:center; gap:6px; cursor:pointer;
@@ -1073,6 +1089,7 @@
   </div>
   <div class="hdr-row">
     <div class="updated"><i></i>עודכן: 25.10.2026</div>
+    <a class="home-btn" href="#news" data-goto="news" aria-label="מעבר לדף הבית"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
   </div>
 
   <div class="waves" aria-hidden="true">
@@ -2957,6 +2974,7 @@
   <button class="tb-title" id="tbTitle" type="button" tabindex="-1" aria-label="חזרה לראש העמוד">
     <small>מחלקת סגל</small><span id="tbText">דף הבית</span>
   </button>
+  <a class="tb-home" href="#news" data-goto="news" aria-label="מעבר לדף הבית" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
   <img class="tb-emblem" src="emblem-manpower.png" width="32" height="32" alt="">
 </div>
 
@@ -3091,6 +3109,6 @@
 </div>
 
 <!-- כל הקוד של האתר נמצא ב-app.js (נדרש בגלל מדיניות האבטחה שבראש הדף) -->
-<script src="app.js?v=20"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>
