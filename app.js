@@ -668,6 +668,14 @@
         syncAll(list);
       });
     });
+    // הודעות בדף הבית: נפתחות בגלישה כלפי מטה, כמו שאר הכרטיסיות
+    document.querySelectorAll('details.msg').forEach(function(d){
+      d.querySelector('summary').addEventListener('click', function(e){
+        e.preventDefault();
+        if(d.open && !d.classList.contains('closing')){ closeAcc(d); return; }
+        openAcc(d);
+      });
+    });
     // כפתור "פתיחת כל הנושאים" מעל רשימה שאפשר לפתוח בה כמה נושאים יחד
     function syncAll(list){
       var btn = list.previousElementSibling && list.previousElementSibling.querySelector('[data-acc-all]');
