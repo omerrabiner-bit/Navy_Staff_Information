@@ -947,7 +947,7 @@
 
   /* ===== משרות פתוחות ===== */
   #jobs{--accent:var(--c-action)}
-  .jb svg, .jb-tools svg, .jb-active svg, .qa-wide svg{stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+  .jb svg, .jb-tools svg, .jb-active svg{stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
   .jb-tools{display:flex; align-items:center; justify-content:space-between; gap:var(--s1); margin-bottom:var(--s1)}
   .jb-fbtn{
     display:inline-flex; align-items:center; gap:var(--s1); min-height:46px; padding:0 var(--s2); cursor:pointer;
@@ -972,7 +972,7 @@
   }
   .jb-chip[aria-pressed="true"], .jb-active .jb-chip{color:var(--c-action); background:var(--foam); border-color:var(--c-action)}
   .jb-chip svg{width:16px; height:16px}
-  #jobs button:focus-visible, .jb summary:focus-visible, .jb-sheet button:focus-visible, .qa-wide:focus-visible{outline:2px solid var(--c-action); outline-offset:2px}
+  #jobs button:focus-visible, .jb summary:focus-visible, .jb-sheet button:focus-visible {outline:2px solid var(--c-action); outline-offset:2px}
   .jb summary:focus-visible{outline-offset:-3px}
   /* משרה: אותו תוכן בשתי התצוגות, רק המחלקה של הרשימה משתנה (v-cards / v-list) */
   details.jb{scroll-margin-top:80px}
@@ -1029,17 +1029,28 @@
   .jb-show{border:0; background:var(--c-action); color:#fff}
   .jb-clear{border:1px solid var(--line); background:var(--card); color:var(--c-action)}
   html.jb-lock{overflow:hidden}
-  /* דף הבית: פס רחב למשרות פתוחות, בתוך כרטיס הגישה המהירה */
-  .tiles a.qa-wide{
-    grid-column:1 / -1; display:flex; align-items:center; gap:12px; min-height:56px; margin:var(--s1) var(--s1) 0; padding:var(--s1) 12px;
-    border-radius:var(--r-sm); background:var(--foam); color:var(--text); text-decoration:none; transition:transform .15s ease;
-  }
-  .tiles a.qa-wide:active{transform:scale(.98)}
-  .qa-wide svg{width:24px; height:24px; flex:none; color:var(--c-action)}
-  .qa-wide strong{font-family:var(--font-head); font-size:var(--fs-md); font-weight:700}
-  .qa-wide .dot{width:9px; height:9px; border-radius:50%; background:#ff5a4e; display:none}
-  .qa-wide.has-new .dot{display:block}
-  .qa-wide .qw-n{margin-inline-start:auto; font-size:var(--fs-sm); color:var(--muted)}
+  /* דף הבית: כרטיס משרות פתוחות, מתחת לגישה המהירה */
+  a.hj{display:block; margin:var(--s2) 0 0; border-radius:var(--r-lg); color:var(--text); text-decoration:none}
+  a.hj:active{transform:scale(.985)}
+  .hj svg{stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+  .hj-top{display:flex; align-items:center; gap:12px}
+  .hj-ic{width:48px; height:48px; flex:none; display:grid; place-items:center; border-radius:var(--r-sm); background:var(--foam); color:var(--c-action)}
+  .hj-ic svg{width:24px; height:24px}
+  .hj-txt{display:flex; flex-direction:column; min-width:0}
+  .hj-txt strong{display:flex; align-items:center; gap:var(--s1); white-space:nowrap; font-family:var(--font-head); font-size:var(--fs-lg); font-weight:700; line-height:1.3}
+  .hj-txt > span{font-size:var(--fs-sm); color:var(--muted)}
+  .hj .dot{width:9px; height:9px; border-radius:50%; background:#ff5a4e; display:none}
+  .hj.has-new .dot{display:block}
+  .hj-n{margin-inline-start:auto; font-family:var(--font-head); font-size:var(--fs-xl); font-weight:800; line-height:1; color:var(--c-action)}
+  .hj-n.soon{font-size:var(--fs-md); font-weight:700; color:var(--muted)}
+  .hj-chips{display:flex; flex-wrap:wrap; gap:var(--s1); margin-top:12px}
+  .hj-chips:empty{display:none}
+  .hj-chips span{padding:4px 12px; border-radius:999px; background:var(--foam); font-size:var(--fs-xs); font-weight:600}
+  .hj-cta{display:flex; align-items:center; justify-content:center; gap:var(--s1); min-height:48px; margin-top:var(--s2); border-radius:var(--r-sm); background:var(--c-action); color:#fff; font-size:var(--fs-md); font-weight:700}
+  .is-dark .hj-cta{color:#06101d}
+  .hj-cta svg{width:20px; height:20px}
+  a.hj:focus-visible{outline:2px solid var(--c-action); outline-offset:3px}
+  a.hj + .sec-head{margin-top:var(--s4)}
   @media (max-width:374px){ .jb-view svg{display:none} }
 </style>
 </head>
@@ -1072,7 +1083,7 @@
 <main>
 
   <!-- ===== הודעות ===== -->
-  <section class="page" id="news" data-updated="2026-12-15" data-title="דף הבית">
+  <section class="page" id="news" data-updated="2026-12-18" data-title="דף הבית">
     <h1 class="sr-only">מחלקת סגל, חיל הים – דף הבית</h1>
     <div class="sec-head">
       <h2>גישה מהירה</h2>
@@ -1098,13 +1109,18 @@
         <span class="t-name">גאנט אירועים</span>
         <span class="t-sub">לוח אירועים לפי נושא</span>
       </a>
-      <a class="qa-wide" href="#jobs" data-goto="jobs">
-        <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18M12 12v2"/></svg>
-        <strong>משרות פתוחות</strong>
-        <span class="dot" aria-hidden="true"></span>
-        <span class="qw-n" id="jobsHomeCount"></span>
-      </a>
     </div>
+
+    <!-- כרטיס משרות פתוחות בדף הבית. המספר והפירוט נכתבים ב-app.js מתוך ul#jobsData -->
+    <a class="card hj" href="#jobs" data-goto="jobs">
+      <span class="hj-top">
+        <span class="hj-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18M12 12v2"/></svg></span>
+        <span class="hj-txt"><strong>משרות פתוחות<span class="dot" aria-hidden="true"></span></strong><span>תפקידים פנויים לאיוש</span></span>
+        <span class="hj-n" id="jobsHomeCount"></span>
+      </span>
+      <span class="hj-chips" id="jobsHomeChips"></span>
+      <span class="hj-cta">לכל המשרות<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
+    </a>
 
     <div class="sec-head">
       <h2>עדכונים אחרונים</h2>
@@ -3073,6 +3089,6 @@
 </div>
 
 <!-- כל הקוד של האתר נמצא ב-app.js (נדרש בגלל מדיניות האבטחה שבראש הדף) -->
-<script src="app.js?v=18"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>

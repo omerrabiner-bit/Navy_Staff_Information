@@ -79,7 +79,20 @@
     var n = document.getElementById('jobsHomeCount');
     function many(k){ return k === 1 ? 'משרה אחת' : k + ' משרות'; }
     var real = data.querySelectorAll('li[data-id]:not([data-demo])').length;   // משרת הדגמה לא נספרת בדף הבית
-    if(n) n.textContent = real ? many(real) : 'בקרוב';
+    if(n){                                             // כרטיס דף הבית: מספר המשרות, ופירוט לפי אוכלוסייה ומועד
+      n.textContent = real || 'בקרוב'; n.classList.toggle('soon', !real);
+      var chipsBox = document.getElementById('jobsHomeChips'), live = jobs.filter(function(j){ return !data.querySelector('li[data-demo][data-id="' + j.id + '"]'); });
+      if(chipsBox && real){
+        var nco = live.filter(function(j){ return j.pop.indexOf('נגדים') > -1; }).length;
+        var off = live.filter(function(j){ return j.pop.indexOf('קצינים') > -1; }).length;
+        var whens = live.reduce(function(a, j){ return a.concat(j.when.filter(function(w){ return a.indexOf(w) < 0; })); }, []);
+        var parts = [];
+        if(nco) parts.push(nco + ' לנגדים');
+        if(off) parts.push(off + ' לקצינים');
+        if(whens.length === 1) parts.push('איוש ' + whens[0]);
+        parts.forEach(function(x){ chipsBox.appendChild(el('span', '', x)); });
+      }
+    }
     document.getElementById('jobsNone').hidden = jobs.length > 0;
     if(!jobs.length) return;                             // אין משרות: בלי סינון ובלי בחירת תצוגה
     document.getElementById('jobsUi').hidden = false;
@@ -217,7 +230,7 @@
       a.classList.toggle('has-new', !!isNew && id !== activeNav);
     });
     var anyNew = !!document.querySelector('nav a.has-new');
-    document.querySelectorAll('a.tile, a.qa-wide').forEach(function(t){
+    document.querySelectorAll('a.tile, a.hj').forEach(function(t){
       var link = document.querySelector('nav a[data-page="' + t.dataset.goto + '"]');
       t.classList.toggle('has-new', !!(link && link.classList.contains('has-new')));
     });
