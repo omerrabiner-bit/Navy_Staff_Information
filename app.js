@@ -187,7 +187,6 @@
   // תגית "חדש" נעלמת אוטומטית אחרי NEW_DAYS ימים
   document.querySelectorAll('[data-date]').forEach(function(it){
     if(daysAgo(it.dataset.date) > NEW_DAYS){ var t = it.querySelector('.tag.new'); if(t) t.remove(); }
-    else if(it.querySelector('.tag.new')) it.classList.add('is-new');   // נקודה זהובה על הציר
   });
 
   // ===== דף הבית: מספר הודעות, הודעה מובילה ותקציר =====
@@ -226,18 +225,18 @@
   }catch(err){}
   visits = visits || 1;
   var seen = store('seenPages') || {};
-  document.querySelectorAll('nav a').forEach(function(a){
+  document.querySelectorAll('.drawer nav a').forEach(function(a){
     var dot = document.createElement('span'); dot.className = 'dot'; a.appendChild(dot);
   });
   function refreshDots(activeNav){
-    document.querySelectorAll('nav a').forEach(function(a){
+    document.querySelectorAll('.drawer nav a').forEach(function(a){
       var id = a.dataset.page, upd = navUpdated(id);
       var isNew = upd && (seen[id] ? upd > seen[id] : daysAgo(upd) <= DOT_DAYS);
       a.classList.toggle('has-new', !!isNew && id !== activeNav);
     });
-    var anyNew = !!document.querySelector('nav a.has-new');
+    var anyNew = !!document.querySelector('.drawer nav a.has-new');
     document.querySelectorAll('a.tile, a.hj').forEach(function(t){
-      var link = document.querySelector('nav a[data-page="' + t.dataset.goto + '"]');
+      var link = document.querySelector('.drawer nav a[data-page="' + t.dataset.goto + '"]');
       t.classList.toggle('has-new', !!(link && link.classList.contains('has-new')));
     });
     document.querySelectorAll('.menu-btn').forEach(function(mb){ mb.classList.toggle('has-new', anyNew); });
@@ -276,7 +275,7 @@
     if(tbText) tbText.textContent = pageTitle;
     // כותרת הלשונית לפי העמוד
     document.title = (target.id === 'news' ? 'מחלקת סגל | חיל הים' : pageTitle + ' | מחלקת סגל');
-    document.querySelectorAll('nav a').forEach(function(a){ a.classList.toggle('active', a.dataset.page === navId); });
+    document.querySelectorAll('.drawer nav a').forEach(function(a){ a.classList.toggle('active', a.dataset.page === navId); });
     markSeen(navId);
     refreshDots(navId);
     if(typeof syncTopbar === 'function') syncTopbar();
@@ -346,7 +345,7 @@
   window.addEventListener('scroll', function(){ if(!pxTick){ pxTick = true; requestAnimationFrame(syncParallax); } }, {passive:true});
   syncParallax();
 
-  document.querySelectorAll('nav a').forEach(function(a){
+  document.querySelectorAll('.drawer nav a').forEach(function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); go(a.dataset.page); closeDrawer(); });
   });
   // קישור ישיר לעמוד או להודעה, למשל ...#plans או ...#msg-gantt27
@@ -852,7 +851,7 @@
     render();
   })();
 
-  // ===== דף הבית: אותיות השער, מילוי הכותרות, כניסה בגלילה, מונה המשרות וציר העדכונים =====
+  // ===== דף הבית: אותיות השער, מילוי הכותרות, כניסה בגלילה, ומונה המשרות =====
   (function(){
     var still = (pxReduce && pxReduce.matches) || !('IntersectionObserver' in window);
     var news = document.getElementById('news');
@@ -863,7 +862,7 @@
       if(c === ' '){ h1.appendChild(document.createTextNode(' ')); return; }
       var s = document.createElement('span'); s.className = 'ch'; s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', i); s.textContent = c; h1.appendChild(s);
     });
-    if(still) return finish();
+    if(still) return;
 
     function once(els, threshold, fn){
       var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); fn(e.target); } }); }, {threshold:threshold});
@@ -895,20 +894,4 @@
       var t0 = performance.now();
       (function f(t){ var k = Math.max(0, Math.min(1, (t - t0) / 1200)); n.textContent = Math.round(N * (1 - Math.pow(1 - k, 3))); if(k < 1) requestAnimationFrame(f); })(t0);
     });
-    finish();
-
-    // הציר מתמלא לפי הגלילה
-    function finish(){
-      var tl = document.getElementById('timeline');
-      function fill(){
-        var r = tl.getBoundingClientRect(); if(!r.height) return;
-        var p = still ? 1 : Math.max(0, Math.min(1, (window.innerHeight * .75 - r.top) / r.height));
-        tl.style.setProperty('--p', p); tl.classList.toggle('done', p >= .99);
-      }
-      var tick = false;
-      function ask(){ if(!tick){ tick = true; requestAnimationFrame(function(){ tick = false; fill(); }); } }
-      window.addEventListener('scroll', ask, {passive:true}); window.addEventListener('resize', ask);
-      tl.addEventListener('toggle', ask, true);
-      fill();
-    }
   })();
