@@ -81,16 +81,17 @@
     var real = data.querySelectorAll('li[data-id]:not([data-demo])').length;   // משרת הדגמה לא נספרת בדף הבית
     if(n){                                             // כרטיס דף הבית: מספר המשרות, ופירוט לפי אוכלוסייה ומועד
       n.textContent = real || 'בקרוב'; n.classList.toggle('soon', !real);
-      var chipsBox = document.getElementById('jobsHomeChips'), live = jobs.filter(function(j){ return !data.querySelector('li[data-demo][data-id="' + j.id + '"]'); });
-      if(chipsBox && real){
+      if(real){ n.dataset.count = real; n.setAttribute('role', 'img'); n.setAttribute('aria-label', many(real)); }
+      var splitBox = document.getElementById('jobsHomeSplit'), live = jobs.filter(function(j){ return !data.querySelector('li[data-demo][data-id="' + j.id + '"]'); });
+      if(splitBox && real){
         var nco = live.filter(function(j){ return j.pop.indexOf('נגדים') > -1; }).length;
         var off = live.filter(function(j){ return j.pop.indexOf('קצינים') > -1; }).length;
         var whens = live.reduce(function(a, j){ return a.concat(j.when.filter(function(w){ return a.indexOf(w) < 0; })); }, []);
         var parts = [];
-        if(nco) parts.push(nco + ' לנגדים');
-        if(off) parts.push(off + ' לקצינים');
-        if(whens.length === 1) parts.push('איוש ' + whens[0]);
-        parts.forEach(function(x){ chipsBox.appendChild(el('span', '', x)); });
+        if(nco) parts.push([nco, 'לנגדים']);
+        if(off) parts.push([off, 'לקצינים']);
+        if(whens.length === 1) parts.push([whens[0], 'מועד איוש']);
+        parts.forEach(function(x){ var s = el('span'); s.appendChild(el('b', '', x[0])); s.appendChild(document.createTextNode(x[1])); splitBox.appendChild(s); });
       }
     }
     document.getElementById('jobsNone').hidden = jobs.length > 0;
@@ -186,13 +187,14 @@
   // תגית "חדש" נעלמת אוטומטית אחרי NEW_DAYS ימים
   document.querySelectorAll('[data-date]').forEach(function(it){
     if(daysAgo(it.dataset.date) > NEW_DAYS){ var t = it.querySelector('.tag.new'); if(t) t.remove(); }
+    else if(it.querySelector('.tag.new')) it.classList.add('is-new');   // נקודה זהובה על הציר
   });
 
   // ===== דף הבית: מספר הודעות, הודעה מובילה ותקציר =====
   (function(){
     var msgs = document.querySelectorAll('#news details.msg');
     var c = document.getElementById('newsCount');
-    if(c) c.textContent = msgs.length + ' הודעות';
+    if(c) c.textContent = msgs.length === 1 ? 'הודעה אחת' : msgs.length + ' הודעות';
     if(msgs[0]){
       msgs[0].classList.add('lead');
       var firstP = msgs[0].querySelector('.msg-body p'), h3 = msgs[0].querySelector('summary h3');
@@ -201,6 +203,10 @@
         h3.insertAdjacentElement('afterend', ex);
       }
     }
+    // האייקון של כל אריח מופיע גם בגדול, כסימן מים
+    document.querySelectorAll('a.tile, a.edu-tile').forEach(function(t){
+      var wm = t.querySelector('svg').cloneNode(true); wm.setAttribute('class', 'wm'); wm.setAttribute('aria-hidden', 'true'); t.insertBefore(wm, t.firstChild);
+    });
     document.querySelectorAll('a.tile').forEach(function(t){ var d = document.createElement('span'); d.className = 'dot'; d.setAttribute('aria-hidden','true'); t.appendChild(d); });
   })();
 
@@ -273,6 +279,7 @@
     document.querySelectorAll('nav a').forEach(function(a){ a.classList.toggle('active', a.dataset.page === navId); });
     markSeen(navId);
     refreshDots(navId);
+    if(typeof syncTopbar === 'function') syncTopbar();
     if(item){
       if(item.tagName === 'DETAILS') item.open = true;
       setTimeout(function(){
@@ -312,15 +319,13 @@
   document.getElementById('drawerClose').addEventListener('click', closeDrawer);
   drawerBg.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeDrawer(); });
-  // כפתור התפריט מקבל רקע כהה יותר כשגוללים מעל התוכן
-  // הפס העליון מופיע כשהכותרת יוצאת מהמסך
+  // הפס העליון: שקוף מעל השער, וגלולה צפה אחרי שגוללים מתחתיו
   var topbar = document.getElementById('topbar'), headerEl = document.querySelector('header');
   function syncTopbar(){
-    var show = headerEl.getBoundingClientRect().bottom < 72;
-    if(show === topbar.classList.contains('show')) return;
-    topbar.classList.toggle('show', show);
-    topbar.setAttribute('aria-hidden', show ? 'false' : 'true');
-    topbar.querySelectorAll('button, a').forEach(function(b){ b.tabIndex = show ? 0 : -1; });
+    var gate = document.documentElement.dataset.nav === 'news' ? headerEl : document.querySelector('.page.active .page-top');
+    if(!gate) return;
+    var r = gate.getBoundingClientRect(), slant = gate === headerEl ? r.height * .14 : 32;   // הצד הימני של השער נגמר מוקדם יותר
+    topbar.classList.toggle('float', r.bottom - slant < 72);
   }
   window.addEventListener('scroll', syncTopbar, {passive:true});
   window.addEventListener('resize', syncTopbar);
@@ -442,8 +447,9 @@
     var title = p.querySelector('.page-head h2');
     var box = document.createElement('div');
     box.className = 'contact';
+    var home = p.id === 'news';                         // בדף הבית: כותרת גדולה
     box.innerHTML =
-      '<div class="c-txt"><h3>יש לך שאלה?</h3>' +
+      '<div class="c-txt"><h3' + (home ? ' class="big fill"' : '') + '>יש לך שאלה?</h3>' +
         '<span class="c-mail" dir="ltr">' + CONTACT_EMAIL + '</span></div>' +
       '<p class="c-warn">נא לשלוח הודעות ללא פרטים מסווגים</p>' +
       '<div class="c-actions">' +
@@ -453,7 +459,7 @@
         '</a>' +
         '<button class="copy-btn" type="button" aria-label="העתקת כתובת המייל">' +
           '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>' +
-          'העתקה' +
+          (home ? 'העתקת המייל' : 'העתקה') +
         '</button>' +
       '</div>';
     function mailto(e){
@@ -630,7 +636,7 @@
     }
     function reveal(d){
       var r = d.getBoundingClientRect(), vh = window.innerHeight;
-      var bar = document.querySelector('.topbar'), barH = bar ? bar.getBoundingClientRect().height : 64;
+      var bar = document.querySelector('.topbar'), barH = bar ? 68 : 0;                   // גובה הפס הצף כולל הרווח מעליו
       if(d.classList.contains('pol-acc') || r.top < barH){   // נושא שנפתח: ראש התיבה מתחת לפס העליון, כדי לקרוא מההתחלה
         var to = r.top - barH - 8;
         if(Math.abs(to) > 4) window.scrollBy({top:to, behavior: still() ? 'auto' : 'smooth'});
@@ -844,4 +850,65 @@
       });
     });
     render();
+  })();
+
+  // ===== דף הבית: אותיות השער, מילוי הכותרות, כניסה בגלילה, מונה המשרות וציר העדכונים =====
+  (function(){
+    var still = (pxReduce && pxReduce.matches) || !('IntersectionObserver' in window);
+    var news = document.getElementById('news');
+    // כל אות בכותרת השער עולה בנפרד. קורא מסך מקבל את הכותרת השלמה
+    var h1 = document.getElementById('heroTitle'), txt = h1.textContent;
+    h1.setAttribute('aria-label', txt); h1.textContent = '';
+    txt.split('').forEach(function(c, i){
+      if(c === ' '){ h1.appendChild(document.createTextNode(' ')); return; }
+      var s = document.createElement('span'); s.className = 'ch'; s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', i); s.textContent = c; h1.appendChild(s);
+    });
+    if(still) return finish();
+
+    function once(els, threshold, fn){
+      var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); fn(e.target); } }); }, {threshold:threshold});
+      els.forEach(function(x){ io.observe(x); });
+    }
+    // מילוי: כל מילה נצבעת אחרי הקודמת, פעם אחת
+    var heads = Array.prototype.slice.call(news.querySelectorAll('.big.fill'));
+    heads.forEach(function(h){
+      var k = 0;
+      Array.prototype.slice.call(h.childNodes).forEach(function(n){
+        if(n.nodeName === 'BR') return;
+        var frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function(w){
+          if(!w) return;
+          if(!w.trim()){ frag.appendChild(document.createTextNode(' ')); return; }
+          var s = document.createElement('span'); s.className = n.nodeType === 1 ? 'w ac' : 'w'; s.style.setProperty('--k', k++); s.textContent = w; frag.appendChild(s);
+        });
+        h.replaceChild(frag, n);
+      });
+    });
+    once(heads, .6, function(h){ h.querySelectorAll('.w').forEach(function(w){ w.classList.add('on'); }); });
+    // כניסה בגלילה
+    var rv = Array.prototype.slice.call(news.querySelectorAll('.tile, .hj-n, .hj-split, .hj, .msg, .c-mail, .c-warn, .c-actions'));
+    rv.forEach(function(x){ x.classList.add('rv'); if(x.classList.contains('tile')) x.style.setProperty('--d', Array.prototype.indexOf.call(x.parentNode.children, x)); });
+    once(rv, .1, function(x){ x.classList.add('in'); setTimeout(function(){ x.classList.remove('rv', 'in'); }, 1100); });
+    // מונה המשרות
+    var n = document.getElementById('jobsHomeCount'), N = parseInt(n.dataset.count, 10);
+    if(N) once([n], .5, function(){
+      var t0 = performance.now();
+      (function f(t){ var k = Math.max(0, Math.min(1, (t - t0) / 1200)); n.textContent = Math.round(N * (1 - Math.pow(1 - k, 3))); if(k < 1) requestAnimationFrame(f); })(t0);
+    });
+    finish();
+
+    // הציר מתמלא לפי הגלילה
+    function finish(){
+      var tl = document.getElementById('timeline');
+      function fill(){
+        var r = tl.getBoundingClientRect(); if(!r.height) return;
+        var p = still ? 1 : Math.max(0, Math.min(1, (window.innerHeight * .75 - r.top) / r.height));
+        tl.style.setProperty('--p', p); tl.classList.toggle('done', p >= .99);
+      }
+      var tick = false;
+      function ask(){ if(!tick){ tick = true; requestAnimationFrame(function(){ tick = false; fill(); }); } }
+      window.addEventListener('scroll', ask, {passive:true}); window.addEventListener('resize', ask);
+      tl.addEventListener('toggle', ask, true);
+      fill();
+    }
   })();
