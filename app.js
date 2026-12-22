@@ -274,7 +274,7 @@
     var tbText = document.getElementById('tbText');
     if(tbText) tbText.textContent = pageTitle;
     // כותרת הלשונית לפי העמוד
-    document.title = (target.id === 'news' ? 'מחלקת סגל | חיל הים' : pageTitle + ' | מחלקת סגל');
+    document.title = (target.id === 'news' ? 'נמל הבית | חיל הים' : pageTitle + ' | נמל הבית');
     document.querySelectorAll('.drawer nav a').forEach(function(a){ a.classList.toggle('active', a.dataset.page === navId); });
     markSeen(navId);
     refreshDots(navId);
@@ -432,7 +432,7 @@
       var url = location.href.split('#')[0] + '#' + btn.dataset.share;
       var title = btn.dataset.title || document.title;
       if(navigator.share){
-        navigator.share({title: title, text: title + ' – מחלקת סגל', url: url}).catch(function(){});
+        navigator.share({title: title, text: title + ' – נמל הבית', url: url}).catch(function(){});
       } else {
         copyText(url).then(function(){ toast('הקישור הועתק'); }, function(){ prompt('העתק את הקישור:', url); });
       }
@@ -441,7 +441,7 @@
 
   // ===== כפתור פניות בתחתית כל עמוד =====
   var CONTACT_EMAIL = 'segelnavy@gmail.com';
-  var CONTACT_SUBJECT = 'פנייה למחלקת סגל';
+  var CONTACT_SUBJECT = 'פנייה לנמל הבית';
   document.querySelectorAll('.page').forEach(function(p){
     var title = p.querySelector('.page-head h2');
     var box = document.createElement('div');

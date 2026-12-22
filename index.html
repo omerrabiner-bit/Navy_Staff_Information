@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#061a33">
-<title>מחלקת סגל | חיל הים</title>
+<title>נמל הבית | חיל הים</title>
 <!-- אבטחה: האתר טוען קוד, גופנים ותמונות רק מעצמו. אין סקריפטים חיצוניים ואין סקריפט בתוך הדף – כל הקוד בקובץ app.js.
      החריג היחיד: מפת גוגל המוטמעת בעמוד ניו פורט (frame-src). כשמוסיפים רכיב חיצוני חייבים לעדכן כאן, ולקבל אישור ביטחון מידע. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="מחלקת סגל">
+<meta name="apple-mobile-web-app-title" content="נמל הבית">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
   /* גופנים מאוחסנים באתר עצמו (תיקיית fonts) – בלי פנייה ל-Google Fonts */
@@ -805,6 +805,7 @@
   header h1{margin:var(--s1) 0 0; font-family:var(--font-head); font-size:var(--fs-hero); font-weight:800; letter-spacing:-.02em; line-height:1}
   header h1 .ch{display:inline-block; animation:chIn .7s cubic-bezier(.34,1.56,.64,1) backwards; animation-delay:calc(.35s + var(--i) * 55ms)}
   @keyframes chIn{from{opacity:0; transform:translateY(60%) rotate(8deg)}}
+  .hero-sub{margin-top:var(--s1); margin-right:56px; font-size:var(--fs-lg); font-weight:600; text-shadow:0 1px 6px rgba(6,26,51,.9); animation:rise .6s .9s cubic-bezier(.2,.8,.2,1) backwards}
   .updated{display:inline-flex; align-items:center; gap:6px; margin-top:var(--s2); padding:6px 12px; border-radius:99px; background:rgba(255,255,255,.14); font-size:var(--fs-xs); font-weight:600}
   .updated i{width:8px; height:8px; border-radius:50%; background:#3ddc84; box-shadow:0 0 0 0 rgba(61,220,132,.6); animation:ping 1.6s 1.4s 3}
   @keyframes ping{to{box-shadow:0 0 0 8px rgba(61,220,132,0)}}
@@ -1001,7 +1002,7 @@
   </button>
   <img class="tb-emblem" src="emblem-manpower.png" width="40" height="40" alt="סמל מספן כוח אדם">
   <button class="tb-title" id="tbTitle" type="button" aria-label="חזרה לראש העמוד">
-    <small>מחלקת סגל</small><span id="tbText">דף הבית</span>
+    <small>נמל הבית</small><span id="tbText">דף הבית</span>
   </button>
   <a class="tb-btn tb-home" href="#news" data-goto="news" aria-label="מעבר לדף הבית"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
   <button class="theme-btn tb-btn" id="themeBtn" type="button" aria-label="מעבר בין מצב יום למצב לילה">
@@ -1015,7 +1016,8 @@
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="brand">
     <div class="unit">חיל הים · מספן כוח אדם</div>
-    <h1 id="heroTitle">מחלקת סגל</h1>
+    <h1 id="heroTitle">נמל הבית</h1>
+    <div class="hero-sub">אתר אנשי הקבע בחיל הים</div>
     <div class="updated"><i></i>עודכן: 25.10.2026</div>
   </div>
 </header>
@@ -1023,7 +1025,7 @@
 <main>
 
   <!-- ===== הודעות ===== -->
-  <section class="page" id="news" data-updated="2026-12-22" data-title="דף הבית">
+  <section class="page" id="news" data-updated="2026-12-23" data-title="דף הבית">
     <h2 class="big fill">כל מה שצריך לדעת על <b>השירות</b> שלך<br>במקום <b>אחד</b></h2>
     <div class="tiles" role="navigation" aria-label="גישה מהירה">
       <a class="tile" href="#plans" data-goto="plans">
@@ -1067,7 +1069,7 @@
       <p>מנהלת המגורים של צה״ל, בשיתוף עם KTV, מקדמת פרויקט מגורים חדש בבת גלים.</p>
       <p style="margin-top:12px">כל הפרטים על הפרויקט נמצאים בקישור המצורף.</p>
       <p><a class="btn" href="https://share.google/uFcHBv2jcFx3aASZv" target="_blank" rel="noopener">לפרטים על הפרויקט</a></p>
-      <p style="margin-top:var(--s2); font-weight:700">מחלקת הסגל,<br>זרוע הים</p>
+      <p style="margin-top:var(--s2); font-weight:700">נמל הבית,<br>זרוע הים</p>
       <button class="share-btn" type="button" data-share="msg-housing-bat-galim" data-title="פרויקט מגורים חדש בבת גלים">
         <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg>
         שיתוף ההודעה
@@ -1078,7 +1080,7 @@
     <details class="msg" id="msg-new-site" data-date="2026-10-23">
       <summary>
         <div class="meta"><span class="tag new">חדש</span><span class="date">23.10.2026</span></div>
-        <h3>אתר חדש למחלקת הסגל בזרוע הים!</h3>
+        <h3>אתר חדש לנמל הבית בזרוע הים!</h3>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
       </summary>
       <div class="msg-body">
@@ -1086,7 +1088,7 @@
       <p style="margin-top:12px">האתר נמצא בתהליכי בנייה ועדכון מתמשכים, נשמח לשמוע רעיונות לתוספות בנוגע לתוכן ומידע שהייתם שמחים לקבל.</p>
       <p style="margin-top:12px">כמו כן, הנכם מזומנים לשאול כל שאלה בכל נושא דרך הקישור למייל.</p>
       <p style="margin-top:var(--s2); font-weight:700">עלה ים!</p>
-      <button class="share-btn" type="button" data-share="msg-new-site" data-title="אתר חדש למחלקת הסגל בזרוע הים!">
+      <button class="share-btn" type="button" data-share="msg-new-site" data-title="אתר חדש לנמל הבית בזרוע הים!">
         <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg>
         שיתוף ההודעה
       </button>
@@ -1105,7 +1107,7 @@
       <p style="margin-top:12px">חשוב שתכירו, תיערכו וכן תשקפו לכלל המתמודדים בעונת האיוש את הגאנט ואת תוכנית התנועות.</p>
       <p style="margin-top:12px">התהליך ינוהל בצורה סדורה, הוגנת ושקופה, בתיאום עם ראשי המערכים.</p>
       <p style="margin-top:12px">אנו זמינים לכל שאלה או הבהרה.</p>
-      <p style="margin-top:var(--s2); font-weight:700">מחלקת הסגל,<br>זרוע הים</p>
+      <p style="margin-top:var(--s2); font-weight:700">נמל הבית,<br>זרוע הים</p>
       <button class="share-btn" type="button" data-share="msg-gantt27" data-title="תוכנית התנועות והגאנט לאיוש סא״ל-רס״ן – קיץ 27׳">
         <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg>
         שיתוף ההודעה
@@ -1706,7 +1708,7 @@
   </section>
 
   <!-- ===== עמוד משנה: מדיניות השיבוצים לקצינים ===== -->
-  <section class="page" id="assign-policy" data-parent="orders" data-updated="2026-11-12">
+  <section class="page" id="assign-policy" data-parent="orders" data-updated="2026-12-23">
     <div class="page-top">
     <a class="back" href="#orders" data-goto="orders">
       <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>חזרה לפקודות ונהלים
@@ -1736,7 +1738,7 @@
               <li>כחלק מניהול מסלול השירות, פרסום המצע (האשכול) בשאיפה יבוצע בזמנים הבאים (לכל המאוחר): אל״מ כשנה לפני איוש, סא״ל כ־8 חודשים, רס״ן כחצי שנה.</li>
             </ol>
             <h4>הובלת השיח עם הפרט</h4>
-            <p>השיח לגבי תהליכי האיוש מבוצע בין מחלקת הסגל לבין המפקדים. המפקדים הם אלו אשר מנהלים את השיח הראשוני עם המתמודדים, מתוך תפיסה פיקודית שכך נכון שיקרה. מחלקת הסגל תתמוך בשיח זה, תסייע ותשלים בכל הנדרש לצרכי המפקדים בנושא, <u>תוך שמירה על ממשקים מוגדרים</u>.</p>
+            <p>השיח לגבי תהליכי האיוש מבוצע בין נמל הבית לבין המפקדים. המפקדים הם אלו אשר מנהלים את השיח הראשוני עם המתמודדים, מתוך תפיסה פיקודית שכך נכון שיקרה. נמל הבית יתמוך בשיח זה, יסייע וישלים בכל הנדרש לצרכי המפקדים בנושא, <u>תוך שמירה על ממשקים מוגדרים</u>.</p>
           </div>
         </details>
 
@@ -1853,7 +1855,7 @@
           </summary>
           <div class="acc-body pol-body">
             <ol class="pol-list num">
-              <li>מדי עונת איוש יפורסם מסמך ״מדיניות סבבים ועיתויים״ ע״י ענף תכנון במח׳ הסגל.</li>
+              <li>מדי עונת איוש יפורסם מסמך ״מדיניות סבבים ועיתויים״ ע״י ענף תכנון בנמל הבית.</li>
               <li>כל סבב בנוי מתקופת חופשה, מתקופת חפיפה וממסלול הכנה לתפקיד, בהתאם למדיניות זו, כאשר מלאכת התכנון מובלת ע״י הסקטורים השונים, בראשות רע״ן תכנון מכ״א.</li>
               <li>מדיניות חופשים בין תפקידים – שבוע חופשה. למעט יחידות ומסגרות מבצעיות – שבועיים חופשה, בראי עומסים ושחיקה.</li>
               <li>הכשרות מפקדים מהוות מרכיב משמעותי בכשירות הקצין לתפקידו וחלק בלתי נפרד ממסלול שדרת הפיקוד של צה״ל. לפיכך, במעבר תפקידים בין השטח למטה, ובין תפקידים של קמ״ד לרמ״ד, יעבור המפקד הכשרה ייעודית שמובנית בתהליך הכניסה לתפקיד ותימשך עד שבוע ימים, ע״פ תוכנית סדורה באחריות מד״ה ותוה״ד.</li>
@@ -2931,7 +2933,7 @@
 
 <footer>
   <img class="footer-emblem" src="emblem-navy.png" width="56" height="56" alt="סמל חיל הים" loading="lazy">
-  <div>מחלקת סגל · מספן כוח אדם, חיל הים</div>
+  <div>נמל הבית · מספן כוח אדם, חיל הים</div>
   <div class="footer-sub">מידע לא מסווג</div>
 </footer>
 
@@ -2941,7 +2943,7 @@
     <img src="emblem-manpower.png" width="44" height="44" alt="">
     <div>
       <div class="d-unit">חיל הים · מספן כוח אדם</div>
-      <div class="d-title">מחלקת סגל</div>
+      <div class="d-title">נמל הבית</div>
     </div>
     <button class="drawer-close" id="drawerClose" type="button" aria-label="סגירת התפריט">
       <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -3047,7 +3049,7 @@
       </ol>
       <button class="install-now" id="installNow" type="button">התקנה עכשיו</button>
     </div>
-    <div class="sheet-foot"><img src="emblem-navy.png" width="40" height="40" alt="סמל חיל הים" loading="lazy"><span>מחלקת סגל · חיל הים</span></div>
+    <div class="sheet-foot"><img src="emblem-navy.png" width="40" height="40" alt="סמל חיל הים" loading="lazy"><span>נמל הבית · חיל הים</span></div>
   </div>
 </div>
 
@@ -3066,6 +3068,6 @@
 </div>
 
 <!-- כל הקוד של האתר נמצא ב-app.js (נדרש בגלל מדיניות האבטחה שבראש הדף) -->
-<script src="app.js?v=23"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>
