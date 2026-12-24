@@ -293,8 +293,10 @@
     }
   }
   function go(id){
+    var samePage = location.hash === '#' + id;         // לחיצה על העמוד הנוכחי לא מוסיפה צעד להיסטוריה
     show(id);
-    try{ history.replaceState(null, '', '#' + id); }catch(err){}
+    // כל מעבר נרשם בהיסטוריה, כדי ש"חזור" בטלפון יחזיר לעמוד הקודם ולא ייצא מהאתר
+    if(!samePage){ try{ history.pushState(null, '', '#' + id); }catch(err){} }
   }
   // קישורים פנימיים בתוך העמודים (למשל לעמוד משנה וחזרה)
   document.querySelectorAll('[data-goto]').forEach(function(a){
@@ -349,7 +351,12 @@
     a.addEventListener('click', function(e){ e.preventDefault(); go(a.dataset.page); closeDrawer(); });
   });
   // קישור ישיר לעמוד או להודעה, למשל ...#plans או ...#msg-gantt27
-  window.addEventListener('hashchange', function(){ show(location.hash.slice(1)); });
+  window.addEventListener('hashchange', function(){
+    closeDrawer();                                     // "חזור" סוגר גם את התפריט וחלונות פתוחים
+    var openSheet = document.getElementById('jobsSheet');
+    if(openSheet && openSheet.classList.contains('open')) document.getElementById('jobsClose').click();
+    show(location.hash.slice(1));
+  });
   show(location.hash.slice(1));
   // הדפדפן גולל לעוגן של העמוד אחרי הטעינה; בעמוד שלם (ולא הודעה) מחזירים לראש כדי שהכותרת תיראה
   window.addEventListener('load', function(){
