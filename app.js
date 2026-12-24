@@ -719,7 +719,9 @@
     page.querySelectorAll('.gc-chip').forEach(function(c){ topicName[c.dataset.topic] = c.textContent.trim(); });
     var events = Array.prototype.map.call(data.querySelectorAll('li'), function(li){
       var s = li.dataset.start, e = li.dataset.end || s;
-      return {topic: li.dataset.topic, title: li.textContent.trim(), s: s, e: e < s ? s : e};
+      // data-topic יכול להכיל כמה נושאים (למשל "off nco"); data-note – שורת פירוט (שעה, מקום)
+      return {topics: (li.dataset.topic || '').split(/\s+/).filter(Boolean), note: (li.dataset.note || '').trim(),
+              title: li.textContent.trim(), s: s, e: e < s ? s : e};
     }).sort(function(a, b){ return a.s < b.s ? -1 : a.s > b.s ? 1 : (b.e > a.e ? 1 : -1); });
 
     var active = {}; Object.keys(topicName).forEach(function(t){ active[t] = true; });
@@ -729,7 +731,9 @@
     var selKey = todayKey;
     var weeksBox = document.getElementById('gcWeeks'), titleEl = document.getElementById('gcTitle'), panel = document.getElementById('gcPanel');
 
-    function visible(){ return events.filter(function(ev){ return active[ev.topic]; }); }
+    function on(ev){ return ev.topics.filter(function(t){ return active[t]; }); }   // הנושאים של האירוע שמוצגים כרגע
+    function visible(){ return events.filter(function(ev){ return on(ev).length; }); }
+    function names(ev){ return ev.topics.map(function(t){ return topicName[t] || ''; }).join(', '); }
     function el(tag, cls, txt){ var x = document.createElement(tag); if(cls) x.className = cls; if(txt != null) x.textContent = txt; return x; }
 
     function render(){
@@ -769,13 +773,15 @@
           var singles = dayEvs.filter(function(ev){ return ev.s === ev.e; });
           if(singles.length){
             var dots = el('span', 'gc-dots'); dots.style.gridColumn = (i + 1); dots.style.gridRow = lastRow; dots.setAttribute('aria-hidden', 'true');
-            singles.slice(0, 3).forEach(function(ev){ var dot = el('i'); dot.dataset.topic = ev.topic; dots.appendChild(dot); });
+            var tps = [];   // נקודה לכל נושא מוצג של כל אירוע, עד 3
+            singles.forEach(function(ev){ on(ev).forEach(function(t){ tps.push(t); }); });
+            tps.slice(0, 3).forEach(function(t){ var dot = el('i'); dot.dataset.topic = t; dots.appendChild(dot); });
             week.appendChild(dots);
           }
         }
         bars.forEach(function(br){
           var bar = el('span', 'gc-bar' + (br.cs ? ' cont-s' : '') + (br.ce ? ' cont-e' : ''), br.b > br.a ? br.ev.title : '');
-          bar.dataset.topic = br.ev.topic; bar.setAttribute('aria-hidden', 'true');
+          bar.dataset.topic = on(br.ev)[0]; bar.setAttribute('aria-hidden', 'true');
           bar.evData = br.ev;
           bar.style.gridColumn = (br.a + 1) + ' / ' + (br.b + 2);
           bar.style.gridRow = br.lane + 2;
@@ -793,10 +799,11 @@
       var list = visible().filter(function(ev){ return ev.s <= selKey && ev.e >= selKey; });
       if(!list.length){ panel.appendChild(el('div', 'gc-none', 'אין אירועים ביום הזה')); return; }
       list.forEach(function(ev){
-        var card = el('div', 'gc-ev'); card.dataset.topic = ev.topic;
+        var card = el('div', 'gc-ev'); card.dataset.topic = on(ev)[0];
         var txt = el('div');
         txt.appendChild(el('strong', null, ev.title));
-        txt.appendChild(el('span', null, (ev.s === ev.e ? short(parse(ev.s)) : short(parse(ev.s)) + '–' + short(parse(ev.e))) + ' · ' + (topicName[ev.topic] || '')));
+        if(ev.note) txt.appendChild(el('span', 'gc-note', ev.note));
+        txt.appendChild(el('span', null, (ev.s === ev.e ? short(parse(ev.s)) : short(parse(ev.s)) + '–' + short(parse(ev.e))) + ' · ' + names(ev)));
         card.appendChild(txt);
         panel.appendChild(card);
       });
@@ -808,9 +815,10 @@
     function showTip(bar){
       hideTip();
       var ev = bar.evData;
-      tip = el('div', 'gc-tip'); tip.dataset.topic = ev.topic; tip.setAttribute('role', 'tooltip');
+      tip = el('div', 'gc-tip'); tip.dataset.topic = on(ev)[0]; tip.setAttribute('role', 'tooltip');
       tip.appendChild(el('strong', null, ev.title));
-      tip.appendChild(el('span', null, short(parse(ev.s)) + '–' + short(parse(ev.e)) + ' · ' + (topicName[ev.topic] || '')));
+      if(ev.note) tip.appendChild(el('span', null, ev.note));
+      tip.appendChild(el('span', null, short(parse(ev.s)) + '–' + short(parse(ev.e)) + ' · ' + names(ev)));
       weeksBox.appendChild(tip);
       var box = weeksBox.getBoundingClientRect(), r = bar.getBoundingClientRect();
       var w = tip.offsetWidth, h = tip.offsetHeight;
