@@ -189,18 +189,13 @@
     if(daysAgo(it.dataset.date) > NEW_DAYS){ var t = it.querySelector('.tag.new'); if(t) t.remove(); }
   });
 
-  // ===== דף הבית: מספר הודעות, הודעה מובילה ותקציר =====
+  // ===== דף הבית: מספר הודעות והודעה מובילה =====
   (function(){
     var msgs = document.querySelectorAll('#news details.msg');
     var c = document.getElementById('newsCount');
     if(c) c.textContent = msgs.length === 1 ? 'הודעה אחת' : msgs.length + ' הודעות';
     if(msgs[0]){
       msgs[0].classList.add('lead');
-      var firstP = msgs[0].querySelector('.msg-body p'), h3 = msgs[0].querySelector('summary h3');
-      if(firstP && h3){
-        var ex = document.createElement('p'); ex.className = 'msg-excerpt'; ex.textContent = firstP.textContent;
-        h3.insertAdjacentElement('afterend', ex);
-      }
     }
     // האייקון של כל אריח מופיע גם בגדול, כסימן מים
     document.querySelectorAll('a.tile, a.edu-tile').forEach(function(t){
