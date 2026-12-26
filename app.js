@@ -93,7 +93,7 @@
         var parts = [];
         if(nco) parts.push([nco, 'לנגדים']);
         if(off) parts.push([off, 'לקצינים']);
-        if(civ) parts.push([civ, 'לאע״צים']);
+        parts.push([civ, 'לאע״צים']);                  // מוצג תמיד, גם כשהמספר 0 (בקשת המשתמש)
         if(whens.length === 1) parts.push([whens[0], 'מועד איוש']);
         parts.forEach(function(x){ var s = el('span'); s.appendChild(el('b', '', x[0])); s.appendChild(document.createTextNode(x[1])); splitBox.appendChild(s); });
       }
