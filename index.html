@@ -989,6 +989,59 @@
     .hero-bg, .brand{transform:none; opacity:1}
     .rv{opacity:1; transform:none}
   }
+
+  /* ===== מבנה ארגוני: תרשים מוקטן בדף הבית ===== */
+  .org-mini{display:block; margin-top:var(--s3); text-decoration:none; color:var(--text); font-family:var(--font-head); font-weight:700}
+  .org-mini .om-n, .org-head{display:block; border-radius:14px; padding:12px 8px; background:var(--navy); color:#fff; text-align:center; line-height:1.3}
+  .org-mini .om-top, .org-head{width:46%; margin:0 auto; font-family:var(--font-head); font-weight:700}
+  .org-fork{display:block; position:relative; height:30px; margin:0 25%}
+  .org-fork i{position:absolute; display:block; background:var(--c-action)}
+  .org-fork .v{left:calc(50% - 1px); top:0; width:2px; height:15px}
+  .org-fork .h{left:-1px; right:-1px; top:14px; height:2px}
+  .org-fork .l, .org-fork .r{top:14px; width:2px; height:16px}
+  .org-fork .l{left:-1px} .org-fork .r{right:-1px}
+  .org-mini .om-two{display:grid; grid-template-columns:1fr 1fr; gap:var(--s2)}
+  .org-mini .om-two .om-n{display:flex; align-items:center; justify-content:center; min-height:68px; background:var(--card); color:var(--text); border:2px solid var(--line); font-size:var(--fs-sm)}
+  .org-mini .om-go{display:flex; align-items:center; justify-content:center; min-height:44px; margin-top:var(--s1); color:var(--c-action)}
+  /* כניסה: נבנה מלמעלה למטה, פעם אחת */
+  .org-mini.wait > *, .org-mini.wait .om-two .om-n, .org-mini.wait .org-fork i{opacity:0}
+  .org-mini.play > *{opacity:1}
+  .org-mini.play .om-top{animation:om-drop .6s cubic-bezier(.2,1.4,.4,1) both}
+  .org-mini.play .org-fork .v{transform-origin:top; animation:om-v .25s ease-out .45s both}
+  .org-mini.play .org-fork .h{animation:om-h .35s ease-out .7s both}
+  .org-mini.play .org-fork .l, .org-mini.play .org-fork .r{transform-origin:top; animation:om-v .25s ease-out 1.05s both}
+  .org-mini.play .om-two .om-n{animation:om-pop .5s cubic-bezier(.2,1.4,.4,1) 1.25s both}
+  .org-mini.play .om-two .om-n + .om-n{animation-delay:1.4s}
+  .org-mini.play .om-go{animation:om-pop .45s ease-out 1.75s both}
+  @keyframes om-drop{from{opacity:0; transform:translateY(-22px) scale(.9)} to{opacity:1; transform:none}}
+  @keyframes om-v{from{opacity:1; transform:scaleY(0)} to{opacity:1; transform:none}}
+  @keyframes om-h{from{opacity:1; transform:scaleX(0)} to{opacity:1; transform:none}}
+  @keyframes om-pop{from{opacity:0; transform:translateY(14px) scale(.94)} to{opacity:1; transform:none}}
+  /* ===== עמוד מבנה ארגוני ===== */
+  .org-head{margin-top:var(--s3)}
+  .org-pick{display:grid; grid-template-columns:1fr 1fr; gap:var(--s2)}
+  .org-pick button{min-height:68px; padding:8px; border-radius:14px; border:2px solid var(--line); background:var(--card); color:var(--text); font:700 var(--fs-sm)/1.3 var(--font-head); cursor:pointer}
+  .org-pick button[aria-pressed="true"]{background:var(--c-btn); border-color:var(--c-btn); color:var(--c-btn-ink)}
+  .org-dep{margin-top:var(--s3)}
+  .org-dep[hidden]{display:none}
+  .org-track{display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain}
+  .org-track::-webkit-scrollbar{display:none}
+  .org-card{flex:0 0 86%; scroll-snap-align:start; border-radius:20px; overflow:hidden; background:var(--card); border:1px solid var(--line)}
+  .org-card .oc-hd{padding:18px; background:var(--navy); color:#fff}
+  .org-card .oc-hd small{display:block; font-size:var(--fs-xs); opacity:.8}
+  .org-card h3{margin:4px 0; font-family:var(--font-head); font-size:var(--fs-lg); line-height:1.3}
+  .org-card .oc-hd p{margin:0}
+  .org-card ul{list-style:none; margin:0; padding:0 16px}
+  .org-card li{display:flex; justify-content:space-between; align-items:center; gap:8px; min-height:52px; padding:8px 0; border-bottom:1px solid var(--line); font-size:var(--fs-sm)}
+  .org-card li:last-child{border-bottom:0}
+  .org-card li span:last-child{color:var(--muted); white-space:nowrap}
+  .org-nav{display:flex; align-items:center; justify-content:center; gap:var(--s2); margin-top:var(--s2)}
+  .org-nav button{width:44px; height:44px; border-radius:50%; border:2px solid var(--line); background:none; color:var(--text); cursor:pointer}
+  .org-nav button:disabled{opacity:.35; cursor:default}
+  .org-nav svg{width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; vertical-align:middle}
+  .org-dots{display:flex; gap:8px}
+  .org-dots i{width:8px; height:8px; border-radius:9px; background:var(--line); transition:width .2s}
+  .org-dots i.on{width:24px; background:var(--c-action)}
 </style>
 </head>
 <body>
@@ -1112,6 +1165,64 @@
       </div>
     </div>
 
+
+    <!-- מבנה ארגוני: תרשים מוקטן. האנימציה ב-app.js, פעם אחת בלבד -->
+    <div class="home-sec">
+      <h2 class="big fill">הכירו את<br>מספן <b>כוח אדם</b></h2>
+      <a class="org-mini" href="#org" data-goto="org">
+        <span class="om-n om-top">רמכ״א</span>
+        <span class="org-fork" aria-hidden="true"><i class="v"></i><i class="h"></i><i class="r"></i><i class="l"></i></span>
+        <span class="om-two"><span class="om-n">מחלקת סגל</span><span class="om-n">מחלקת חובה, מילואים ופרט</span></span>
+        <span class="om-go">לצפייה במבנה המלא ←</span>
+      </a>
+    </div>
+
+  </section>
+
+  <!-- ===== מבנה ארגוני ===== -->
+  <section class="page" id="org" data-updated="2026-12-26">
+    <div class="page-top">
+    <div class="page-head">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg></div>
+      <div><h2>מבנה ארגוני</h2><p>מספן כוח אדם</p></div>
+    </div>
+    </div>
+
+    <div class="org-top">
+      <div class="org-head">רמכ״א</div>
+      <span class="org-fork" aria-hidden="true"><i class="v"></i><i class="h"></i><i class="r"></i><i class="l"></i></span>
+      <div class="org-pick" role="group" aria-label="בחירת מחלקה">
+        <button type="button" aria-pressed="true" aria-controls="org-dep-1">מחלקת סגל</button>
+        <button type="button" aria-pressed="false" aria-controls="org-dep-2">מחלקת חובה, מילואים ופרט</button>
+      </div>
+    </div>
+
+    <div class="org-dep" id="org-dep-1" role="group" aria-label="מחלקת סגל">
+      <div class="org-track">
+        <article class="org-card"><div class="oc-hd"><small>1 מתוך 4</small><h3>ענף אינטגרציה</h3><p>סא״ל ע׳</p></div><ul><li><span>מדור ארגון ובקרה</span><span>רס״מ ס׳</span></li><li><span>מדור משא״ן 360</span><span>רס״ן מ׳</span></li></ul></article>
+        <article class="org-card"><div class="oc-hd"><small>2 מתוך 4</small><h3>ענף תכנון ובקרה</h3><p>סא״ל ב׳</p></div><ul><li><span>מדור משאבים ומודלים</span><span>רס״ן נ׳</span></li><li><span>מדור תכנון קצונה וקבע</span><span>רס״ן ע׳</span></li></ul></article>
+        <article class="org-card"><div class="oc-hd"><small>3 מתוך 4</small><h3>ענף קצינים</h3><p>סא״ל א׳</p></div><ul><li><span>מדור סגל טכנולוגי ותומכ״ל</span><span>רס״ן ו׳</span></li><li><span>מדור סגל מבצעי</span><span>רס״ן ס׳</span></li><li><span>מדור ליבה</span><span>רס״ן ר׳</span></li><li><span>ראש תא קצונה</span><span>סרן ר׳</span></li></ul></article>
+        <article class="org-card"><div class="oc-hd"><small>4 מתוך 4</small><h3>מדור נגדים ואע״צים</h3><p>סא״ל ע׳</p></div><ul><li><span>מדור נגדים</span><span>רס״ן כ׳</span></li><li><span>מדור אע״צים</span><span>רנ״ג ש׳</span></li></ul></article>
+      </div>
+      <div class="org-nav">
+        <button type="button" class="prev" aria-label="הקודם"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        <div class="org-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <button type="button" class="next" aria-label="הבא"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      </div>
+    </div>
+
+    <div class="org-dep" id="org-dep-2" role="group" aria-label="מחלקת חובה, מילואים ופרט" hidden>
+      <div class="org-track">
+        <article class="org-card"><div class="oc-hd"><small>1 מתוך 3</small><h3>ענף איתור וגיוס</h3><p>סא״ל ש׳</p></div></article>
+        <article class="org-card"><div class="oc-hd"><small>2 מתוך 3</small><h3>ענף חות״מ</h3><p>סא״ל ח׳</p></div></article>
+        <article class="org-card"><div class="oc-hd"><small>3 מתוך 3</small><h3>ענף פרט</h3><p>סא״ל ל׳</p></div></article>
+      </div>
+      <div class="org-nav">
+        <button type="button" class="prev" aria-label="הקודם"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        <div class="org-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <button type="button" class="next" aria-label="הבא"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      </div>
+    </div>
   </section>
 
   <!-- ===== תוכניות שירות ===== -->
@@ -2958,6 +3069,7 @@
       <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18M12 12v2"/></svg>
       <span>משרות פתוחות</span>
     </a>
+    <a href="#org" data-page="org"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>מבנה ארגוני</a>
   </nav>
   <div class="drawer-links">
     <div class="d-label">קישורים שימושיים</div>
@@ -3060,6 +3172,6 @@
 </div>
 
 <!-- כל הקוד של האתר נמצא ב-app.js (נדרש בגלל מדיניות האבטחה שבראש הדף) -->
-<script src="app.js?v=31"></script>
+<script src="app.js?v=32"></script>
 </body>
 </html>
