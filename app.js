@@ -18,14 +18,14 @@
     if(!data || !list) return;
     // key = שם ה-data ברשימה. סדר הערכים כאן הוא הסדר בחלון הסינון. יחידות נאספות מהמשרות עצמן
     var GROUPS = [
-      {key:'pop',   label:'אוכלוסייה',          opts:['קצינים','נגדים']},
+      {key:'pop',   label:'אוכלוסייה',          opts:['קצינים','נגדים','אע״צים']},
       {key:'keva',  label:'סוג קבע',            opts:['ראשוני','מובהק']},
       {key:'rank',  label:'דרגה',               opts:['סגן–סרן','רס״ן','סא״ל','רס״ל','רס״ר','רס״מ','רס״ב']},
       {key:'when',  label:'מועד איוש',          opts:['מיידי','חורף 2027','קיץ 2027']},
       {key:'unit',  label:'בסיס / יחידה',       opts:null},
       {key:'base',  label:'סוג בסיס',           opts:['פתוח','סגור']},
       {key:'level', label:'רמת פעילות',         opts:['א׳ פלוס','א׳','ב׳','ג׳','ד׳']},
-      {key:'ramad', label:'רמ״ד רלוונטי לפנייה', opts:['סגל טכנולוגי ותומכ״ל','סגל מבצעי','נגדים']}
+      {key:'ramad', label:'רמ״ד רלוונטי לפנייה', opts:['סגל טכנולוגי ותומכ״ל','סגל מבצעי','נגדים','אע״צים']}
     ];
     var MAIL = 'segelnavy@gmail.com';
     var IC = {
@@ -49,14 +49,16 @@
       var d = el('details', 'jb'), s = el('summary'), h = el('div', 'jb-h'), t = el('div'), c = el('span', 'chev');
       d.id = j.id;
       function txt(k){ return j[k].join(', '); }
+      function pair(a, b){ return [txt(a), txt(b)].filter(Boolean).join(' · '); }   // שדה ריק (למשל דרגה אצל אע״צים) לא משאיר נקודה מיותרת
       t.appendChild(el('h3', '', j.title));
       t.appendChild(el('p', 'jb-unit', txt('unit')));
-      t.appendChild(el('p', 'jb-mini', txt('unit') + ' · ' + txt('when')));
-      t.appendChild(el('p', 'jb-mini', txt('pop') + ' · ' + txt('rank')));
+      t.appendChild(el('p', 'jb-mini', pair('unit', 'when')));
+      t.appendChild(el('p', 'jb-mini', pair('pop', 'rank')));
       c.appendChild(icon('chev')); h.appendChild(t); h.appendChild(c); s.appendChild(h);
       var dl = el('dl', 'jb-facts');
-      [['מועד איוש', txt('when')], ['מיועד ל', txt('pop') + ' · ' + txt('keva')], ['דרגה', txt('rank')],
+      [['מועד איוש', txt('when')], ['מיועד ל', pair('pop', 'keva')], ['דרגה', txt('rank')],
        ['סוג בסיס', txt('base')], ['רמת פעילות', txt('level')], ['רמ״ד רלוונטי לפנייה', txt('ramad')]].forEach(function(f){
+        if(!f[1]) return;
         var box = el('div'); box.appendChild(el('dt', '', f[0])); box.appendChild(el('dd', '', f[1])); dl.appendChild(box);
       });
       s.appendChild(dl); d.appendChild(s);
@@ -86,10 +88,12 @@
       if(splitBox && real){
         var nco = live.filter(function(j){ return j.pop.indexOf('נגדים') > -1; }).length;
         var off = live.filter(function(j){ return j.pop.indexOf('קצינים') > -1; }).length;
+        var civ = live.filter(function(j){ return j.pop.indexOf('אע״צים') > -1; }).length;
         var whens = live.reduce(function(a, j){ return a.concat(j.when.filter(function(w){ return a.indexOf(w) < 0; })); }, []);
         var parts = [];
         if(nco) parts.push([nco, 'לנגדים']);
         if(off) parts.push([off, 'לקצינים']);
+        if(civ) parts.push([civ, 'לאע״צים']);
         if(whens.length === 1) parts.push([whens[0], 'מועד איוש']);
         parts.forEach(function(x){ var s = el('span'); s.appendChild(el('b', '', x[0])); s.appendChild(document.createTextNode(x[1])); splitBox.appendChild(s); });
       }
