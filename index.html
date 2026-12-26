@@ -806,7 +806,7 @@
   header h1{margin:var(--s1) 0 0; font-family:var(--font-head); font-size:var(--fs-hero); font-weight:800; letter-spacing:-.02em; line-height:1}
   header h1 .ch{display:inline-block; animation:chIn .7s cubic-bezier(.34,1.56,.64,1) backwards; animation-delay:calc(.35s + var(--i) * 55ms)}
   @keyframes chIn{from{opacity:0; transform:translateY(60%) rotate(8deg)}}
-  .hero-sub{width:fit-content; margin-top:var(--s1); margin-right:auto; font-size:var(--fs-lg); font-weight:600; text-shadow:0 1px 6px rgba(6,26,51,.9); animation:rise .6s .9s cubic-bezier(.2,.8,.2,1) backwards}
+  .hero-sub{width:fit-content; margin-top:var(--s1); margin-right:auto; font-size:min(var(--fs-lg), 5.9vw); white-space:nowrap; font-weight:600; text-shadow:0 1px 6px rgba(6,26,51,.9); animation:rise .6s .9s cubic-bezier(.2,.8,.2,1) backwards}
   .updated{display:inline-flex; align-items:center; gap:6px; margin-top:var(--s2); padding:6px 12px; border-radius:99px; background:rgba(255,255,255,.14); font-size:var(--fs-xs); font-weight:600}
   .updated i{width:8px; height:8px; border-radius:50%; background:#3ddc84; box-shadow:0 0 0 0 rgba(61,220,132,.6); animation:ping 1.6s 1.4s 3}
   @keyframes ping{to{box-shadow:0 0 0 8px rgba(61,220,132,0)}}
@@ -1016,7 +1016,7 @@
   <div class="brand">
     <div class="unit">חיל הים · מספן כוח אדם</div>
     <h1 id="heroTitle">נמל הבית</h1>
-    <div class="hero-sub">אתר אנשי הקבע בחיל הים</div>
+    <div class="hero-sub">אתר אנשי הקבע ואע״צים בחיל הים</div>
     <div class="updated"><i></i>עודכן: 25.10.2026</div>
   </div>
 </header>
@@ -1024,7 +1024,7 @@
 <main>
 
   <!-- ===== הודעות ===== -->
-  <section class="page" id="news" data-updated="2026-12-24" data-title="דף הבית">
+  <section class="page" id="news" data-updated="2026-12-26" data-title="דף הבית">
     <h2 class="big fill">כל מה שצריך לדעת על <b>השירות</b> שלך<br>במקום <b>אחד</b></h2>
     <div class="tiles" role="navigation" aria-label="גישה מהירה">
       <a class="tile" href="#plans" data-goto="plans">
