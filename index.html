@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#061a33">
 <title>נמל הבית | חיל הים</title>
-<!-- אבטחה: האתר טוען קוד, גופנים ותמונות רק מעצמו. אין סקריפטים חיצוניים ואין סקריפט בתוך הדף – כל הקוד בקובץ app.js.
-     החריג היחיד: מפת גוגל המוטמעת בעמוד ניו פורט (frame-src). כשמוסיפים רכיב חיצוני חייבים לעדכן כאן, ולקבל אישור ביטחון מידע. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<!-- אבטחה: האתר טוען קוד, גופנים ותמונות רק מעצמו, ואין סקריפט בתוך הדף – כל הקוד בקובץ app.js.
+     החריג היחיד: Google Analytics (ספירת כניסות). כשמוסיפים רכיב חיצוני חייבים לעדכן כאן, ולקבל אישור ביטחון מידע. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
@@ -3172,6 +3172,6 @@
 </div>
 
 <!-- כל הקוד של האתר נמצא ב-app.js (נדרש בגלל מדיניות האבטחה שבראש הדף) -->
-<script src="app.js?v=32"></script>
+<script src="app.js?v=33"></script>
 </body>
 </html>

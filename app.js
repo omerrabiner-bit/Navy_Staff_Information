@@ -255,6 +255,29 @@
     heroBg.dataset.hero = n;
   }
 
+  // ===== Google Analytics: ספירת צפיות לפי עמוד =====
+  var GA_ID = 'G-DE12T9YLRG', lastViewed = null;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  // צפיות נשלחות ידנית בכל מעבר עמוד. בלי Google Signals ובלי התאמת פרסומות
+  gtag('config', GA_ID, { send_page_view:false, allow_google_signals:false, allow_ad_personalization_signals:false });
+  (function(){
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  })();
+  function sendPageView(id, title){
+    if(id === lastViewed) return;                      // לא סופרים פעמיים אותו עמוד ברצף
+    lastViewed = id;
+    var hash = id === 'news' ? '' : '#' + id;
+    gtag('event', 'page_view', {
+      page_title: title,
+      page_location: location.origin + location.pathname + hash,
+      page_path: location.pathname + hash
+    });
+  }
+
   // ===== מעבר בין עמודים =====
   function show(id){
     var target = id ? document.getElementById(id) : null;
@@ -274,6 +297,7 @@
     if(tbText) tbText.textContent = pageTitle;
     // כותרת הלשונית לפי העמוד
     document.title = (target.id === 'news' ? 'נמל הבית | חיל הים' : pageTitle + ' | נמל הבית');
+    sendPageView(target.id, document.title);
     document.querySelectorAll('.drawer nav a').forEach(function(a){ a.classList.toggle('active', a.dataset.page === navId); });
     markSeen(navId);
     refreshDots(navId);
