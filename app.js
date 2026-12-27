@@ -901,13 +901,15 @@
       });
     });
 
+    // פעם אחת בכל פתיחה של האתר
+    function seen(){ try{ return sessionStorage.getItem('orgBandSeen'); }catch(e){ return null; } }
     var band = document.querySelector('.org-band');
-    if(!band || reduce || !('IntersectionObserver' in window) || store('orgBandSeen')) return;
+    if(!band || reduce || !('IntersectionObserver' in window) || seen()) return;
     band.classList.add('wait');
     var io = new IntersectionObserver(function(es){
       if(!es[0].isIntersecting) return;
       io.disconnect();
-      store('orgBandSeen', 1);
+      try{ sessionStorage.setItem('orgBandSeen', '1'); }catch(e){}
       band.classList.remove('wait'); band.classList.add('play');
       setTimeout(function(){ band.classList.remove('play'); }, 2600);
     }, {threshold:.7});
