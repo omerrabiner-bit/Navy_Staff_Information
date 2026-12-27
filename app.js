@@ -889,33 +889,11 @@
     render();
   })();
 
-  // ===== מבנה ארגוני: בחירת מחלקה, דפדוף בכרטיסים, וכניסת התרשים בדף הבית =====
+  // ===== מבנה ארגוני: בחירת מחלקה וכניסת התרשים בדף הבית =====
   (function(){
     var picks = document.querySelectorAll('.org-pick button');
     var deps = Array.prototype.slice.call(document.querySelectorAll('.org-dep'));
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    deps.forEach(function(dep){
-      var track = dep.querySelector('.org-track'), cards = track.children, dots = dep.querySelectorAll('.org-dots i');
-      var prev = dep.querySelector('.prev'), next = dep.querySelector('.next'), cur = 0;
-      function mark(i){
-        cur = i;
-        dots.forEach(function(d, k){ d.classList.toggle('on', k === i); });
-        prev.disabled = i === 0; next.disabled = i === cards.length - 1;
-      }
-      function goTo(i){
-        var c = cards[Math.max(0, Math.min(cards.length - 1, i))];
-        // מימין לשמאל: ההזזה לפי המרחק בין הקצה הימני של הכרטיס לזה של הפס
-        track.scrollBy({left: c.getBoundingClientRect().right - track.getBoundingClientRect().right, behavior: reduce ? 'auto' : 'smooth'});
-      }
-      track.addEventListener('scroll', function(){
-        var max = track.scrollWidth - track.clientWidth, x = Math.abs(track.scrollLeft);
-        var step = cards[0].offsetWidth + 12;
-        mark(x >= max - 4 ? cards.length - 1 : Math.round(x / step));
-      }, {passive:true});
-      prev.addEventListener('click', function(){ goTo(cur - 1); });
-      next.addEventListener('click', function(){ goTo(cur + 1); });
-      mark(0);
-    });
     picks.forEach(function(b){
       b.addEventListener('click', function(){
         picks.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
