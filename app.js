@@ -901,17 +901,17 @@
       });
     });
 
-    var mini = document.querySelector('.org-mini');
-    if(!mini || reduce || !('IntersectionObserver' in window) || store('orgSeen')) return;
-    mini.classList.add('wait');
+    var band = document.querySelector('.org-band');
+    if(!band || reduce || !('IntersectionObserver' in window) || store('orgBandSeen')) return;
+    band.classList.add('wait');
     var io = new IntersectionObserver(function(es){
       if(!es[0].isIntersecting) return;
       io.disconnect();
-      store('orgSeen', 1);
-      mini.classList.remove('wait'); mini.classList.add('play');
-      setTimeout(function(){ mini.classList.remove('play'); }, 2600);
-    }, {threshold:.6});
-    io.observe(mini);
+      store('orgBandSeen', 1);
+      band.classList.remove('wait'); band.classList.add('play');
+      setTimeout(function(){ band.classList.remove('play'); }, 2600);
+    }, {threshold:.7});
+    io.observe(band.querySelector('.org-orb'));
   })();
 
   // ===== דף הבית: אותיות השער, מילוי הכותרות, כניסה בגלילה, ומונה המשרות =====
