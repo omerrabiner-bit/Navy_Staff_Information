@@ -788,7 +788,7 @@
   .is-dark .theme-btn .moon{display:none}
 
   /* ===== שער דף הבית: תמונה עם חיתוך אלכסוני ===== */
-  header{display:none; position:relative; overflow:hidden; color:#fff; background:var(--deep); height:clamp(300px, 46vh, 380px); clip-path:polygon(0 0, 100% 0, 100% 86%, 0 100%)}
+  header{display:none; position:relative; overflow:hidden; color:#fff; background:var(--deep); height:var(--hh); clip-path:polygon(0 0, 100% 0, 100% 86%, 0 100%)}
   html[data-nav="news"] header{display:block}
   .hero-bg{position:absolute; inset:0 0 -2% -2%; background:var(--deep) var(--hero) 100% 0 / cover no-repeat; transition:opacity .5s ease; animation:heroIn 1.8s cubic-bezier(.16,1,.3,1) both}
   .hero-bg::after{content:""; position:absolute; inset:0; background:rgba(6,26,51,.3)}
@@ -806,6 +806,15 @@
   header h1{margin:var(--s1) 0 0; font-family:var(--font-head); font-size:var(--fs-hero); font-weight:800; letter-spacing:-.02em; line-height:1}
   header h1 .ch{display:inline-block; animation:chIn .7s cubic-bezier(.34,1.56,.64,1) backwards; animation-delay:calc(.35s + var(--i) * 55ms)}
   @keyframes chIn{from{opacity:0; transform:translateY(60%) rotate(8deg)}}
+  /* סיסמה על קו האלכסון של השער. --hh הוא גובה השער, --sl הוא גובה החיתוך (14%) */
+  :root{--hh:clamp(300px, 46vh, 380px); --sl:calc(var(--hh) * .14)}
+  .slogan{--h:46px; position:relative; z-index:2; margin:calc(var(--sl) * -1) calc(50% - 50vw) 0; height:calc(var(--sl) + var(--h)); display:grid; place-items:center; color:#fff; font-family:var(--font-head); font-size:var(--fs-lg); font-weight:600; letter-spacing:.02em; white-space:nowrap}
+  .slogan::before, .slogan::after{content:""; position:absolute; inset:0}
+  .slogan::before{top:-1px; background:linear-gradient(to left, #0f3a6e, #0a2547); clip-path:polygon(0 var(--sl), 100% 0, 100% calc(var(--h) + 1px), 0 100%)}
+  .slogan::after{background:linear-gradient(to left, var(--brass), rgba(212,168,75,.15)); clip-path:polygon(0 calc(100% - 1.5px), 100% calc(var(--h) - 1.5px), 100% var(--h), 0 100%)}
+  .slogan span{position:relative; z-index:1; transform:rotate(-7deg)}
+  @supports (transform:rotate(atan2(1px, 2px))){ .slogan span{transform:rotate(calc(atan2(var(--sl), 100vw) * -1))} }
+  .slogan i{font-style:normal; font-weight:800; color:#f0c978}
   .hero-sub{width:fit-content; margin-top:var(--s1); margin-right:auto; font-size:min(var(--fs-lg), 5.9vw); white-space:nowrap; font-weight:600; text-shadow:0 1px 6px rgba(6,26,51,.9); animation:rise .6s .9s cubic-bezier(.2,.8,.2,1) backwards}
   .updated{display:inline-flex; align-items:center; gap:6px; margin-top:var(--s2); padding:6px 12px; border-radius:99px; background:rgba(255,255,255,.14); font-size:var(--fs-xs); font-weight:600}
   .updated i{width:8px; height:8px; border-radius:50%; background:#3ddc84; box-shadow:0 0 0 0 rgba(61,220,132,.6); animation:ping 1.6s 1.4s 3}
@@ -1084,7 +1093,8 @@
 <main>
 
   <!-- ===== הודעות ===== -->
-  <section class="page" id="news" data-updated="2026-12-29" data-title="דף הבית">
+  <section class="page" id="news" data-updated="2026-12-30" data-title="דף הבית">
+    <div class="slogan" role="img" aria-label="מסתגלים עד אליך"><span aria-hidden="true">מ<i>ס</i>ת<i>ג</i><i>ל</i>ים עד אליך</span></div>
     <h2 class="big fill">כל מה שצריך לדעת על <b>השירות</b> שלך<br>במקום <b>אחד</b></h2>
     <div class="tiles" role="navigation" aria-label="גישה מהירה">
       <a class="tile" href="#plans" data-goto="plans">
