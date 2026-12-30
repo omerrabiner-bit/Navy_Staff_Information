@@ -1041,6 +1041,17 @@
   .org-list ul{list-style:none; margin:0 0 var(--s2); padding:0 var(--s2) 0 0; border-right:2px solid var(--c-action)}
   .org-list li{display:flex; justify-content:space-between; align-items:center; gap:8px; min-height:44px; font-size:var(--fs-sm)}
   .org-list li span:last-child{color:var(--muted); white-space:nowrap}
+
+  /* מדיניות השיבוצים לנגדים: ציטוט החזון, תרשים שלבים ותת־רשימות */
+  #assign-policy-nco{--accent:var(--c-orders)}
+  .pol-quote{margin:0 0 var(--s3); padding:var(--s1) var(--s2); border-inline-start:3px solid var(--c-new)}
+  .pol-quote p{margin:0; font-size:var(--fs-sm); line-height:1.7; font-weight:500}
+  .pol-quote cite{display:block; margin-top:4px; font-size:var(--fs-xs); font-style:normal; color:var(--muted)}
+  .pol-flow li{font-weight:600}
+  .pol-sub{margin:4px 0 0; padding:0 18px 0 0; list-style:disc}
+  .pol-sub li{margin:0 0 4px}
+  .pol-sub li::marker{color:var(--c-action)}
+  .pol-body h5 + .pol-table{margin-bottom:var(--s1)}
 </style>
 </head>
 <body>
@@ -1799,7 +1810,7 @@
   </section>
 
   <!-- ===== פקודות ונהלים ===== -->
-  <section class="page" id="orders" data-updated="2026-11-11">
+  <section class="page" id="orders" data-updated="2026-12-30">
     <div class="page-top">
     <div class="page-head">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></div>
@@ -1812,6 +1823,14 @@
         <span class="p-txt">
           <strong>מדיניות השיבוצים לקצינים</strong>
           <span>עקרונות, שלבי האיוש, דיונים וסבבים</span>
+        </span>
+        <span class="p-go"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+      </a>
+      <a class="perk" href="#assign-policy-nco" data-goto="assign-policy-nco">
+        <span class="p-ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>
+        <span class="p-txt">
+          <strong>מדיניות השיבוצים לנגדים</strong>
+          <span>עקרונות, שלבי האיוש, דיונים וקדנציות</span>
         </span>
         <span class="p-go"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
       </a>
@@ -1973,6 +1992,224 @@
               <li>הכשרות מפקדים מהוות מרכיב משמעותי בכשירות הקצין לתפקידו וחלק בלתי נפרד ממסלול שדרת הפיקוד של צה״ל. לפיכך, במעבר תפקידים בין השטח למטה, ובין תפקידים של קמ״ד לרמ״ד, יעבור המפקד הכשרה ייעודית שמובנית בתהליך הכניסה לתפקיד ותימשך עד שבוע ימים, ע״פ תוכנית סדורה באחריות מד״ה ותוה״ד.</li>
               <li>מחלוקות לא פתורות יעלו לדיון ייעודי בראשות רמ״ח הסגל/רמכ״א (תלוי דרגה).</li>
             </ol>
+          </div>
+        </details>
+
+    </div>
+  </section>
+
+  <!-- ===== עמוד משנה: מדיניות השיבוצים לנגדים ===== -->
+  <section class="page" id="assign-policy-nco" data-parent="orders" data-updated="2026-12-30">
+    <div class="page-top">
+    <a class="back" href="#orders" data-goto="orders">
+      <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>חזרה לפקודות ונהלים
+    </a>
+    <div class="page-head">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></div>
+      <div><h2>מדיניות השיבוצים לנגדים</h2><p>נגדים בדרג המובהק והראשוני</p></div>
+    </div>
+    </div>
+
+    <blockquote class="pol-quote">
+      <p>״מספן כוח האדם ישים את האדם במרכז ויהיה המוביל של תרבות ארגונית מצוינת, מקצועית וערכית, המקדמת אמון, רווחה וצמיחה לכלל המשרתים, אשר יביא יתרון מבצעי לארגון כולו.״</p>
+      <cite>מתוך חזון מספן כוח אדם</cite>
+    </blockquote>
+
+    <!-- לכל נושא: <details class="card acc pol-acc"> עם מספר וכותרת. התוכן נכנס ל-.pol-body. אפשר לפתוח כמה נושאים יחד -->
+    <div class="pol-bar"><button class="pol-all" type="button" data-acc-all aria-expanded="false">פתיחת כל הנושאים</button></div>
+    <div class="acc-list pol-acc-list" data-multi>
+
+        <details class="card acc pol-acc">
+          <summary>
+            <span class="acc-ic pol-n" aria-hidden="true">1</span>
+            <h3>כללי ומטרת התהליך</h3>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <div class="acc-body pol-body">
+            <h4>כללי</h4>
+            <p>תהליך האיוש הינו תהליך ארגוני מרכזי, דרכו מביעה, מבטאת ומיישמת הזרוע ערכים אתיים ותרבות ארגונית בתחומים של הוגנות, שקיפות, איזונים וריסונים. התהליך מושכל ומובנה, עם ראייה אינטגרטיבית המתקבלת מהיכרות עם אנשי הקבע העולים לדיון, הכוללת הצגת נתונים אובייקטיביים, כלים תומכי החלטה מגוונים וניסיון להתאמה בין הנגד, כישוריו ויכולותיו, לתפקיד המיועד לצורך התאמה מיטבית.</p>
+            <h4>מטרת המסמך</h4>
+            <p>להגדיר את התהליך ו<b>מדיניות האיוש</b> לנגדים בדרג המובהק והראשוני בזרוע הים – <u>נגדים שאינם בכירים</u>. מדיניות איוש הנגדים <u>הבכירים</u> מפורטת בנספח א׳.</p>
+            <h4>מטרת תהליך האיוש בזרוע הים</h4>
+            <p>שיפור כשירותה ורמתה המבצעית של זרוע הים על ידי איוש הנגדים של הזרוע לתפקידים השונים, על בסיס תהליכי איוש הוגנים, מתוכננים ומקצועיים, תוך שימור הזרוע כארגון מצוין וערכי המתווה את התפתחות אנשיו.</p>
+          </div>
+        </details>
+
+        <details class="card acc pol-acc">
+          <summary>
+            <span class="acc-ic pol-n" aria-hidden="true">2</span>
+            <h3>עקרונות מנחים לתהליך האיוש</h3>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <div class="acc-body pol-body">
+            <h4>עקרונות על</h4>
+            <ol class="pol-list num">
+              <li>תהליך האיוש נועד להביא לשיבוץ המתאים ביותר. התהליך יבוצע מתוך ראייה מערכתית המשלבת את צרכי <b>זרוע הים</b>, עמדות <b>המפקדים</b> ואת צרכי <b>הפרט</b>.</li>
+              <li>האיוש לתפקיד יבוצע מתוך ראייה <b>רב שנתית למסלול והתפתחות המשרת</b>.</li>
+              <li>כחלק מניהול מסלול השירות, פרסום המצע (האשכול) בשאיפה יבוצע בזמנים הבאים (לכל המאוחר): מובהק – בין שלושה לארבעה חודשים לפני האיוש, ראשוני – בין חודשיים לשלושה לפני האיוש.</li>
+            </ol>
+            <h4>הסמכות לאיוש</h4>
+            <ol class="pol-list num">
+              <li>נמל הבית יאייש תפקידים ארגוניים, וכן תפקידים חדשים שאושרו ופורסמו לאיוש ע״י מחלקת תוא״ר.</li>
+              <li>נגד אשר אויש לתפקיד, יוצב על התקן אליו אויש ויבצע את התפקיד אליו סוכם. שינוי מקצוע של נגד יידרש באישור מקדים של נמל הבית וענף תו״ב, טרם כניסה לאשכול, לרבות התאמתו הרפואית לשינוי.</li>
+            </ol>
+            <h4>השיח עם הפרט</h4>
+            <p>השיח לגבי תהליכי האיוש מבוצע בין נמל הבית, המנחה המקצועי לבין המפקדים. המפקדים הם אלו אשר מנהלים את השיח הראשוני עם המתמודדים, מתוך תפיסה פיקודית שכך נכון שיקרה. נמל הבית יתמוך בשיח זה, יסייע וישלים בכל הנדרש לצרכי המפקדים בנושא, <u>תוך שמירה על ממשקים מוגדרים</u>.</p>
+          </div>
+        </details>
+
+        <details class="card acc pol-acc">
+          <summary>
+            <span class="acc-ic pol-n" aria-hidden="true">3</span>
+            <h3>שלבי תהליך האיוש</h3>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <div class="acc-body pol-body">
+            <p>תרשים הזרימה השנתי:</p>
+            <ol class="steps pol-flow">
+              <li>סיכום פרישות בכיר ומובהק</li>
+              <li>דיון בכירים בראשות ראשי מספנים</li>
+              <li>דיון תנועות מובהקים</li>
+              <li>דיון איוש וסיכום מובהקים</li>
+              <li>דיון תנועות ראשוניים</li>
+              <li>דיון איוש וסיכום ראשוניים</li>
+            </ol>
+
+          </div>
+        </details>
+
+        <details class="card acc pol-acc">
+          <summary>
+            <span class="acc-ic pol-n" aria-hidden="true">4</span>
+            <h3>דיון תנועות</h3>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <div class="acc-body pol-body">
+            <p>״דיון תנועות״ יבוצע אחת לשנה. בסיס השיח הינו תנועות המאייש, ונותן מקום לפרט ולמפקדים להביע את עמדתם בתחילת התהליך.</p>
+            <ol class="pol-list">
+              <li>לאחר סיכום דיוני איוש בכירים בפורום ראשי מספנים, בהתאם למדיניות האיוש מטה, יבוצע דיון תנועות עבור אוכלוסיית הנגדים המובהקים בחלוקה למערכים.</li>
+              <li>דיון תנועות מובהק וראשוני יתקיים בראשות הרפרנט בדרגת אל״מ לפחות ובאישור רמ״ח הסגל.</li>
+              <li>תנועת הנגד תפרט את הכוונה לקראת עונת האיוש הקרובה בלבד.</li>
+            </ol>
+
+          </div>
+        </details>
+
+        <details class="card acc pol-acc">
+          <summary>
+            <span class="acc-ic pol-n" aria-hidden="true">5</span>
+            <h3>מצע לעונת האיוש</h3>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <div class="acc-body pol-body">
+            <ol class="pol-list">
+              <li>יכלול את רשימת כלל התפקידים הנפתחים לאיוש בדיון התקופה הקרובה, וייגזר למול התפקידים הוודאיים והאופציונאליים שעתידים להיפתח מהתנועות.</li>
+              <li>התפקידים המופצים יכללו תנאי סף ודרישות לביצועם.</li>
+              <li>הזדמנות של הפרט להגיש מועמדות לתפקידים.</li>
+              <li>מפקדים יראיינו את אנשיהם, ישמעו את מבוקשם, וימליצו מה נכון עבורם מבחינת התפתחות אישית.</li>
+            </ol>
+
+          </div>
+        </details>
+
+        <details class="card acc pol-acc">
+          <summary>
+            <span class="acc-ic pol-n" aria-hidden="true">6</span>
+            <h3>אשכול</h3>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <div class="acc-body pol-body">
+            <ol class="pol-list">
+              <li>לאחר הפצת המצע, יופץ אשכול מועמדים המורכב ממועמדים אשר הגישו מועמדות ועומדים ברף הנדרש, וכן ממועמדים אשר נמצאו מתאימים ע״י נמל הבית בשיתוף הרפרנט המקצועי. טרם הדיון עצמו, על המפקד הקולט והמנחה המקצועי הרלוונטי לראיין את כלל הנגדים המופיעים במסמך האשכולות, וזאת על מנת לאפשר לכולם הזדמנות שווה להתמודד.</li>
+              <li>סיכום הריאיון ינוסח כהמלצה ויהיה כתוב ״טעון אישור נמל הבית״. הסיכומים יופצו בכל סיכום:<ul class="pol-sub"><li><b>דרג ראשוני:</b> רמ״ד נגדים, מפכ״א, המנחה המקצועי והרמ״ח הרלוונטי.</li><li><b>דרג מובהק:</b> רמ״ד נגדים, מפכ״א, המנחה המקצועי, מפקד היחידה והרמ״ח הרלוונטי.</li><li><b>דרג בכיר:</b> רמ״ד נגדים, מפכ״א, המנחה המקצועי, מפקד היחידה, הרמ״ח הרלוונטי, ראש המספן ורע״ן נגדים ואע״צים.</li></ul></li>
+              <li>פ״א עם ראש הדיון יתקיים על פי הצורך (של הפרט/ראש הדיון).</li>
+            </ol>
+
+          </div>
+        </details>
+
+        <details class="card acc pol-acc">
+          <summary>
+            <span class="acc-ic pol-n" aria-hidden="true">7</span>
+            <h3>קריטריונים ומצע לדיון האיוש</h3>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <div class="acc-body pol-body">
+            <h4>קריטריונים לאיוש</h4>
+            <ol class="pol-list">
+              <li>הקריטריונים ייקבעו לפי דרישות התפקיד – דרגה, מקצוע, השכלה וניסיון.</li>
+              <li><u>גיוס לקבע לא דורש דיון איוש פורמלי אלא פרטני.</u></li>
+            </ol>
+            <h4>מצע לדיון האיוש</h4>
+            <p>יפורסם לכל הפחות יומיים לפני דיון האיוש למפקדים (עותק למועמדים יופץ יום למחרת), וזאת על מנת לאפשר למפקדים לעדכן את פקודיהם במצע.</p>
+          </div>
+        </details>
+
+        <details class="card acc pol-acc">
+          <summary>
+            <span class="acc-ic pol-n" aria-hidden="true">8</span>
+            <h3>דיון האיוש</h3>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <div class="acc-body pol-body">
+            <h4>דיון האיוש</h4>
+            <ol class="pol-list">
+              <li><b>ראש הדיון</b> – עפ״י הטבלה בהמשך.</li>
+              <li><b>הצגת כלל המועמדים:</b> נתונים אישיים ומקצועיים, מסלול שירות ורצף ההכשרה, חוו״דים, סוציומטריה, השכלה, הצטיינויות (אותות, צל״שים), תלונות, אינדיקטיבית מצ״ח, והערות פיקודיות ללא דמ״ש.</li>
+              <li>יופץ סיכום דיון איוש עד יום לאחר דיון האיוש.</li>
+            </ol>
+            <h4>סיכום והחלטות</h4>
+            <ol class="pol-list">
+              <li>מסמך החלטות יופץ עד יום לאחר הדיון, וזאת ע״מ לאפשר למפקדים לעדכן את פקודיהם בתוצאות הדיון (עד מובהק כולל – מפקדים, בכיר – רמכ״א).</li>
+              <li>הודעה תעבור ברגישות הנכונה ע״י המפקדים (שתי דרגות מעל), לאחר קבלת הפרטים מאיש הסגל חותם המצע.</li>
+            </ol>
+            <h4>סוגי דיוני האיוש</h4>
+            <h5>דיון בכיר</h5>
+            <div class="info-table pol-table" role="table" aria-label="דיון בכיר">
+              <div class="row" role="row"><div class="cat" role="rowheader">ראש הדיון</div><div class="val" role="cell">מח״י</div></div>
+              <div class="row" role="row"><div class="cat" role="rowheader">מוזמנים לדיון</div><div class="val" role="cell">ראשי מספנים, רמ״ח הסגל, רע״ן ממד״ה</div></div>
+              <div class="row" role="row"><div class="cat" role="rowheader">חותם המצע</div><div class="val" role="cell">רמכ״א</div></div>
+              <div class="row" role="row"><div class="cat" role="rowheader">מוביל לדיון</div><div class="val" role="cell">רמכ״א</div></div>
+            </div>
+            <h5>דיון מובהק</h5>
+            <div class="info-table pol-table" role="table" aria-label="דיון מובהק">
+              <div class="row" role="row"><div class="cat" role="rowheader">ראש הדיון</div><div class="val" role="cell">רמ״ח במערך הרלוונטי</div></div>
+              <div class="row" role="row"><div class="cat" role="rowheader">מוזמנים לדיון</div><div class="val" role="cell">מנחים מקצועיים, מפכ״אות, מפקדים</div></div>
+              <div class="row" role="row"><div class="cat" role="rowheader">חותם המצע</div><div class="val" role="cell">רמ״ח הסגל</div></div>
+              <div class="row" role="row"><div class="cat" role="rowheader">מוביל לדיון</div><div class="val" role="cell">רמ״ד נגדים</div></div>
+            </div>
+            <h5>דיון ראשוני</h5>
+            <div class="info-table pol-table" role="table" aria-label="דיון ראשוני">
+              <div class="row" role="row"><div class="cat" role="rowheader">ראש הדיון</div><div class="val" role="cell">רמ״ח במערך הרלוונטי</div></div>
+              <div class="row" role="row"><div class="cat" role="rowheader">מוזמנים לדיון</div><div class="val" role="cell">מנחים מקצועיים, מפכ״אות, מפקדים</div></div>
+              <div class="row" role="row"><div class="cat" role="rowheader">חותם המצע</div><div class="val" role="cell">רמ״ד נגדים</div></div>
+              <div class="row" role="row"><div class="cat" role="rowheader">מוביל לדיון</div><div class="val" role="cell">רמ״ד נגדים</div></div>
+            </div>
+
+          </div>
+        </details>
+
+        <details class="card acc pol-acc">
+          <summary>
+            <span class="acc-ic pol-n" aria-hidden="true">9</span>
+            <h3>משכי קדנציות, סבבים ועיתויים</h3>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <div class="acc-body pol-body">
+            <h4>משכי קדנציות</h4>
+            <div class="info-table pol-table" role="table" aria-label="משכי קדנציות">
+              <div class="row head" role="row"><div class="cat" role="columnheader">דרג</div><div class="val" role="columnheader">משך קדנציה</div></div>
+              <div class="row" role="row"><div class="cat" role="rowheader">מובהק</div><div class="val" role="cell">מינימום שנתיים בתפקיד</div></div>
+              <div class="row" role="row"><div class="cat" role="rowheader">ראשוני</div><div class="val" role="cell">מינימום שנה בתפקיד</div></div>
+            </div>
+            <h4>סבבים ועיתויים</h4>
+            <ol class="pol-list num">
+              <li>הכשרות מהוות מרכיב משמעותי בכשירות הנגד לתפקידו, וחלק בלתי נפרד ממסלול שדרת הפיקוד של צה״ל.</li>
+              <li>להלן ההכשרות הצה״ליות הרלוונטיות:<ul class="pol-sub"><li><b>ראשוני</b> – קורס נגדים בסיסי (בזרוע), הכשרת ציון (רס״ל).</li><li><b>מובהק</b> – פו״ם איתן (מובהק), הכשרה מובילה (רס״מ), הכשרה בכירה (רס״ב).</li><li><b>בכיר</b> – פו״ם גדעון.</li></ul></li>
+              <li>לפיכך, במעבר תפקידים הדורשים שינוי מקצוע, יעבור הנגד הכשרה ייעודית שמובנית בתהליך הכניסה לתפקיד, ע״פ תוכנית סדורה באחריות המנחה המקצועי.</li>
+              <li>מחלוקות לא פתורות יעלו לדיון ייעודי בראשות רמ״ח הסגל.</li>
+            </ol>
+
           </div>
         </details>
 
