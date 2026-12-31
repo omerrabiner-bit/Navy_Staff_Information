@@ -808,7 +808,7 @@
   @keyframes chIn{from{opacity:0; transform:translateY(60%) rotate(8deg)}}
   /* סיסמה על קו האלכסון של השער. --hh הוא גובה השער, --sl הוא גובה החיתוך (14%) */
   :root{--hh:clamp(300px, 46vh, 380px); --sl:calc(var(--hh) * .14)}
-  .slogan{--h:46px; position:relative; z-index:2; margin:calc(var(--sl) * -1) calc(50% - 50vw) 0; height:calc(var(--sl) + var(--h)); display:grid; place-items:center; color:#fff; font-family:var(--font-head); font-size:var(--fs-lg); font-weight:600; letter-spacing:.02em; white-space:nowrap}
+  .slogan{--h:60px; position:relative; z-index:2; margin:calc(var(--sl) * -1) calc(50% - 50vw) 0; height:calc(var(--sl) + var(--h)); display:grid; place-items:center; color:#fff; font-family:var(--font-head); font-size:1.5rem; font-weight:600; letter-spacing:.02em; white-space:nowrap}
   .slogan::before, .slogan::after{content:""; position:absolute; inset:0}
   .slogan::before{top:-1px; background:linear-gradient(to left, #0f3a6e, #0a2547); clip-path:polygon(0 var(--sl), 100% 0, 100% calc(var(--h) + 1px), 0 100%)}
   .slogan::after{background:linear-gradient(to left, var(--brass), rgba(212,168,75,.15)); clip-path:polygon(0 calc(100% - 1.5px), 100% calc(var(--h) - 1.5px), 100% var(--h), 0 100%)}
@@ -1106,7 +1106,7 @@
 <main>
 
   <!-- ===== הודעות ===== -->
-  <section class="page" id="news" data-updated="2026-12-30" data-title="דף הבית">
+  <section class="page" id="news" data-updated="2026-12-31" data-title="דף הבית">
     <div class="slogan" role="img" aria-label="מסתגלים עד אליך"><span aria-hidden="true">מ<i>ס</i>ת<i>ג</i><i>ל</i>ים עד אליך</span></div>
     <h2 class="big fill">כל מה שצריך לדעת על <b>השירות</b> שלך<br>במקום <b>אחד</b></h2>
     <div class="tiles" role="navigation" aria-label="גישה מהירה">
