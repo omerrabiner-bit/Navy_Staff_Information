@@ -1049,7 +1049,7 @@
   .org-list .chev svg{width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
   .org-list ul{list-style:none; margin:0 0 var(--s2); padding:0 var(--s2) 0 0; border-right:2px solid var(--c-action)}
   .org-list li{display:flex; justify-content:space-between; align-items:center; gap:8px; min-height:44px; font-size:var(--fs-sm)}
-  .org-list li span:last-child{color:var(--muted); white-space:nowrap}
+  .org-list li span + span{color:var(--muted); white-space:nowrap}
 
   /* מדיניות השיבוצים לנגדים: תרשים שלבים ותת־רשימות */
   #assign-policy-nco{--accent:var(--c-orders)}
@@ -1219,7 +1219,7 @@
   </section>
 
   <!-- ===== מבנה ארגוני ===== -->
-  <section class="page" id="org" data-updated="2026-12-29">
+  <section class="page" id="org" data-updated="2026-12-31">
     <div class="page-top">
     <div class="page-head">
       <div class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg></div>
@@ -1238,19 +1238,19 @@
 
     <div class="org-dep" id="org-dep-1" role="group" aria-label="מחלקת סגל">
       <div class="org-list">
-        <details><summary><div class="ot"><h3>ענף אינטגרציה</h3><p>סא״ל ע׳</p></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><ul><li><span>מדור ארגון ובקרה</span><span>רס״מ ס׳</span></li><li><span>מדור משא״ן 360</span><span>רס״ן מ׳</span></li></ul></details>
-        <details><summary><div class="ot"><h3>ענף תכנון ובקרה</h3><p>סא״ל ב׳</p></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><ul><li><span>מדור משאבים ומודלים</span><span>רס״ן נ׳</span></li><li><span>מדור תכנון קצונה וקבע</span><span>רס״ן ע׳</span></li></ul></details>
-        <details><summary><div class="ot"><h3>ענף קצינים</h3><p>סא״ל א׳</p></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><ul><li><span>מדור סגל טכנולוגי ותומכ״ל</span><span>רס״ן ו׳</span></li><li><span>מדור סגל מבצעי</span><span>רס״ן ס׳</span></li><li><span>מדור ליבה</span><span>רס״ן ר׳</span></li><li><span>ראש תא קצונה</span><span>סרן ר׳</span></li></ul></details>
-        <details><summary><div class="ot"><h3>ענף נגדים ואע״צים</h3><p>סא״ל ע׳</p></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><ul><li><span>מדור נגדים</span><span>רס״ן כ׳</span></li><li><span>מדור אע״צים</span><span>רנ״ג ש׳</span></li></ul></details>
+        <details><summary><div class="ot"><h3>ענף אינטגרציה</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><ul><li><span>מדור ארגון ובקרה</span></li><li><span>מדור משא״ן 360</span></li></ul></details>
+        <details><summary><div class="ot"><h3>ענף תכנון ובקרה</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><ul><li><span>מדור משאבים ומודלים</span></li><li><span>מדור תכנון קצונה וקבע</span></li></ul></details>
+        <details><summary><div class="ot"><h3>ענף קצינים</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><ul><li><span>מדור סגל טכנולוגי ותומכ״ל</span></li><li><span>מדור סגל מבצעי</span></li><li><span>מדור ליבה</span></li><li><span>ראש תא קצונה</span></li></ul></details>
+        <details><summary><div class="ot"><h3>ענף נגדים ואע״צים</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><ul><li><span>מדור נגדים</span></li><li><span>מדור אע״צים</span></li></ul></details>
       </div>
     </div>
 
     <div class="org-dep" id="org-dep-2" role="group" aria-label="מחלקת חובה, מילואים ורווחת הפרט" hidden>
       <div class="org-list">
-        <details><summary><div class="ot"><h3>ענף איתור וגיוס</h3><p>סא״ל ש׳</p></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><ul><li><span>מדור איתור לוחמים</span><span>רס״ן ס׳</span></li><li><span>מדור שוחרים וע״ט</span><span>רס״ן ס׳</span></li><li><span>מוקד פניות מלש״בים</span><span>רס״ל ה׳</span></li><li><span>מדור תומכ״ל וקהילה</span><span>רס״ן ש׳</span></li></ul></details>
-        <details><summary><div class="ot"><h3>ענף חות״ם</h3><p>סא״ל ח׳</p></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><ul><li><span>מדור מילואים</span><span>רס״ן ע׳</span></li><li><span>מדור תכנון חובה</span><span>רס״ן ל׳</span></li><li><span>מדור חובה</span><span>רס״ן א׳</span></li></ul></details>
-        <details><summary><div class="ot"><h3>ענף פרט</h3><p>סא״ל ל׳</p></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><ul><li><span>רב הנגדים</span><span>רנ״ג ש׳</span></li><li><span>מדור נפגעים</span><span>רס״ן ה׳</span></li><li><span>מדור פרט</span><span>סרן ק׳</span></li><li><span>מרכז עוגן: איש הקבע ומשפחתו</span><span>רס״ר פ׳</span></li></ul></details>
-        <details><summary><div class="ot"><h3>תחום חינוך ותרבות</h3><p>רס״ן ב׳</p></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><ul><li><span>מדור חינוך</span><span>רס״ן ש׳</span></li><li><span>אירועים והפקות</span><span>סגן א׳</span></li></ul></details>
+        <details><summary><div class="ot"><h3>ענף איתור וגיוס</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><ul><li><span>מדור איתור לוחמים</span></li><li><span>מדור שוחרים וע״ט</span></li><li><span>מוקד פניות מלש״בים</span></li><li><span>מדור תומכ״ל וקהילה</span></li></ul></details>
+        <details><summary><div class="ot"><h3>ענף חות״ם</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><ul><li><span>מדור מילואים</span></li><li><span>מדור תכנון חובה</span></li><li><span>מדור חובה</span></li></ul></details>
+        <details><summary><div class="ot"><h3>ענף פרט</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><ul><li><span>רב הנגדים</span></li><li><span>מדור נפגעים</span></li><li><span>מדור פרט</span></li><li><span>מרכז עוגן: איש הקבע ומשפחתו</span></li></ul></details>
+        <details><summary><div class="ot"><h3>תחום חינוך ותרבות</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><ul><li><span>מדור חינוך</span></li><li><span>אירועים והפקות</span></li></ul></details>
       </div>
     </div>
   </section>
