@@ -193,6 +193,22 @@
     if(daysAgo(it.dataset.date) > NEW_DAYS){ var t = it.querySelector('.tag.new'); if(t) t.remove(); }
   });
 
+  // הודעה שנפתחה נחשבת נקראה: התגית "חדש" יורדת ונשמרת בדפדפן של המשתמש. עדכון תאריך ההודעה מחזיר את התגית
+  (function(){
+    var read = store('readMsgs') || {};
+    document.querySelectorAll('details.msg').forEach(function(d){
+      function markRead(){ var t = d.querySelector('.tag.new'); if(t) t.remove(); }
+      if(read[d.id] === d.dataset.date) markRead();
+      d.addEventListener('toggle', function(){
+        if(!d.open) return;
+        markRead();
+        read = store('readMsgs') || {};
+        read[d.id] = d.dataset.date;
+        store('readMsgs', read);
+      });
+    });
+  })();
+
   // ===== דף הבית: מספר הודעות והודעה מובילה =====
   (function(){
     var msgs = document.querySelectorAll('#news details.msg');
