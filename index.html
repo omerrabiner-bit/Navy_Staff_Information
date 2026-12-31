@@ -1059,6 +1059,7 @@
   .pol-sub li::marker{color:var(--c-action)}
   .pol-group{margin:var(--s5) 0 var(--s2); padding-top:var(--s3); border-top:1px solid var(--line)}
   .pol-group h3{margin:0; font-family:var(--font-head); font-size:var(--fs-xl); font-weight:700; line-height:1.25}
+  .pol-group-first{margin-top:0; padding-top:0; border-top:0}
   .pol-group p{margin:4px 0 0; font-size:var(--fs-sm); color:var(--muted)}
   .pol-note{margin-top:var(--s1); padding:var(--s1) var(--s2); background:var(--foam); border-radius:var(--r-sm)}
   .pol-flow-sm li{font-weight:500}
@@ -1989,27 +1990,25 @@
     </a>
     <div class="page-head">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></div>
-      <div><h2>מדיניות השיבוצים לנגדים</h2><p>מובהקים וראשוניים, ובנספח א׳ – בכירים</p></div>
+      <div><h2>מדיניות השיבוצים לנגדים</h2><p>ראשוניים, מובהקים ובכירים</p></div>
     </div>
     </div>
 
     <!-- לכל נושא: <details class="card acc pol-acc"> עם מספר וכותרת. התוכן נכנס ל-.pol-body. אפשר לפתוח כמה נושאים יחד -->
+    <div class="pol-group pol-group-first">
+      <h3>נגדים ראשוניים ומובהקים</h3>
+    </div>
     <div class="pol-bar"><button class="pol-all" type="button" data-acc-all aria-expanded="false">פתיחת כל הנושאים</button></div>
     <div class="acc-list pol-acc-list" data-multi>
 
         <details class="card acc pol-acc">
           <summary>
             <span class="acc-ic pol-n" aria-hidden="true">1</span>
-            <h3>כללי ומטרת התהליך</h3>
+            <h3>כללי</h3>
             <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
           </summary>
           <div class="acc-body pol-body">
-            <h4>כללי</h4>
             <p>תהליך האיוש הינו תהליך ארגוני מרכזי, דרכו מביעה, מבטאת ומיישמת הזרוע ערכים אתיים ותרבות ארגונית בתחומים של הוגנות, שקיפות, איזונים וריסונים. התהליך מושכל ומובנה, עם ראייה אינטגרטיבית המתקבלת מהיכרות עם אנשי הקבע העולים לדיון, הכוללת הצגת נתונים אובייקטיביים, כלים תומכי החלטה מגוונים וניסיון להתאמה בין הנגד, כישוריו ויכולותיו, לתפקיד המיועד לצורך התאמה מיטבית.</p>
-            <h4>מטרת המסמך</h4>
-            <p>להגדיר את התהליך ו<b>מדיניות האיוש</b> לנגדים בדרג המובהק והראשוני בזרוע הים – <u>נגדים שאינם בכירים</u>. מדיניות איוש הנגדים <u>הבכירים</u> מפורטת בנספח א׳ (בהמשך העמוד).</p>
-            <h4>מטרת תהליך האיוש בזרוע הים</h4>
-            <p>שיפור כשירותה ורמתה המבצעית של זרוע הים על ידי איוש הנגדים של הזרוע לתפקידים השונים, על בסיס תהליכי איוש הוגנים, מתוכננים ומקצועיים, תוך שימור הזרוע כארגון מצוין וערכי המתווה את התפתחות אנשיו.</p>
           </div>
         </details>
 
@@ -2193,9 +2192,9 @@
 
     </div>
 
-    <!-- ===== נספח א׳: נגדים בכירים – רשימה נפרדת עם כפתור פתיחה משלה ===== -->
+    <!-- ===== נגדים בכירים – רשימה נפרדת עם כפתור פתיחה משלה, מספור מחדש מ-1 ===== -->
     <div class="pol-group" id="nco-senior">
-      <h3>נספח א׳ – נגדים בכירים</h3>
+      <h3>נגדים בכירים</h3>
       <p>דיוני איוש למעמד בכיר – מדיניות</p>
     </div>
     <div class="pol-bar"><button class="pol-all" type="button" data-acc-all aria-expanded="false">פתיחת כל הנושאים</button></div>
@@ -2203,7 +2202,7 @@
 
         <details class="card acc pol-acc">
           <summary>
-            <span class="acc-ic pol-n" aria-hidden="true">10</span>
+            <span class="acc-ic pol-n" aria-hidden="true">1</span>
             <h3>כללי</h3>
             <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
           </summary>
@@ -2221,7 +2220,7 @@
 
         <details class="card acc pol-acc">
           <summary>
-            <span class="acc-ic pol-n" aria-hidden="true">11</span>
+            <span class="acc-ic pol-n" aria-hidden="true">2</span>
             <h3>שלבי עונת האיוש</h3>
             <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
           </summary>
@@ -2246,7 +2245,7 @@
 
         <details class="card acc pol-acc">
           <summary>
-            <span class="acc-ic pol-n" aria-hidden="true">12</span>
+            <span class="acc-ic pol-n" aria-hidden="true">3</span>
             <h3>סיכום תנועות הנגדים</h3>
             <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
           </summary>
@@ -2263,7 +2262,7 @@
 
         <details class="card acc pol-acc">
           <summary>
-            <span class="acc-ic pol-n" aria-hidden="true">13</span>
+            <span class="acc-ic pol-n" aria-hidden="true">4</span>
             <h3>גיבוש האשכולות</h3>
             <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
           </summary>
@@ -2282,7 +2281,7 @@
 
         <details class="card acc pol-acc">
           <summary>
-            <span class="acc-ic pol-n" aria-hidden="true">14</span>
+            <span class="acc-ic pol-n" aria-hidden="true">5</span>
             <h3>דיון האיוש</h3>
             <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
           </summary>
@@ -2299,7 +2298,7 @@
 
         <details class="card acc pol-acc">
           <summary>
-            <span class="acc-ic pol-n" aria-hidden="true">15</span>
+            <span class="acc-ic pol-n" aria-hidden="true">6</span>
             <h3>דגשים סגליים ושונות</h3>
             <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
           </summary>
