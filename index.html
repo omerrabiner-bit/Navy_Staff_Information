@@ -1035,6 +1035,13 @@
   .org-pick{display:grid; grid-template-columns:1fr 1fr; gap:var(--s2)}
   .org-pick button{min-height:68px; padding:8px; border-radius:14px; border:2px solid var(--line); background:var(--card); color:var(--text); font:700 var(--fs-sm)/1.3 var(--font-head); cursor:pointer}
   .org-pick button[aria-pressed="true"]{background:var(--c-btn); border-color:var(--c-btn); color:var(--c-btn-ink)}
+  /* יחידות בכפיפות ישירה לרמכ״א: קו שעובר בין כפתורי המחלקות אל מסגרת */
+  .org-pick{position:relative}
+  .org-pick::after{content:""; position:absolute; left:calc(50% - 1px); top:0; bottom:-28px; width:2px; background:var(--c-action)}
+  .org-staff{margin-top:28px; border:2px solid var(--line); border-radius:18px; padding:12px}
+  .org-staff p{margin:0 0 var(--s1); text-align:center; color:var(--muted); font-size:var(--fs-sm)}
+  .org-staff ul{display:grid; grid-template-columns:1fr 1fr; gap:var(--s1); list-style:none; margin:0; padding:0}
+  .org-staff li{display:flex; align-items:center; justify-content:center; min-height:52px; padding:4px 8px; border:1.5px dashed var(--c-action); border-radius:14px; font:700 var(--fs-sm)/1.3 var(--font-head); text-align:center}
   .org-dep{margin-top:var(--s3)}
   .org-dep[hidden]{display:none}
   .org-list details, .org-list .org-row{border-bottom:1px solid var(--line)}
@@ -1233,6 +1240,10 @@
       <div class="org-pick" role="group" aria-label="בחירת מחלקה">
         <button type="button" aria-pressed="true" aria-controls="org-dep-1">מחלקת סגל</button>
         <button type="button" aria-pressed="false" aria-controls="org-dep-2">מחלקת חובה, מילואים ורווחת הפרט</button>
+      </div>
+      <div class="org-staff">
+        <p id="org-staff-t">בכפיפות ישירה לרמכ״א</p>
+        <ul aria-labelledby="org-staff-t"><li>ענף מד״ה</li><li>ענף רפואה</li><li>ענף רבנות</li><li>בה״ד חה״י</li></ul>
       </div>
     </div>
 
