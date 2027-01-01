@@ -294,68 +294,15 @@
     });
   }
 
-  // ===== אריח בדף הבית נפתח למסך מלא, ובחזרה העמוד מתכווץ אל האריח =====
-  var vtRun = null, homeY = null, vtSkip = false, curPage = null;
-  function vtStill(){ return !Element.prototype.animate || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
-  function tileOf(id){ return document.querySelector('#news a.tile[data-goto="' + id + '"]'); }
-  // הפעלה אחת לשני הכיוונים: page מוצג מעל הכול, וגזור לצורת האריח בתחילת הדרך או בסופה
-  function vtPlay(page, tile, opening, top, done){
-    var root = document.documentElement, r = tile.getBoundingClientRect(), cs = getComputedStyle(tile);
-    var small = 'inset(' + r.top + 'px ' + (root.clientWidth - r.right) + 'px ' + (window.innerHeight - r.bottom) + 'px ' + r.left + 'px round ' + cs.borderTopLeftRadius + ')';
-    var full = 'inset(0px 0px 0px 0px round 0px)';
-    var cover = document.createElement('div'), copy = tile.cloneNode(true);
-    cover.className = 'vt-cover'; cover.setAttribute('aria-hidden', 'true'); cover.style.background = cs.backgroundColor;
-    copy.classList.remove('rv', 'in'); copy.tabIndex = -1;
-    copy.style.left = r.left + 'px'; copy.style.top = r.top + 'px'; copy.style.width = r.width + 'px'; copy.style.height = r.height + 'px';
-    cover.appendChild(copy); page.appendChild(cover);
-    root.classList.add('vt'); page.classList.add('vt-over', 'vt-page'); page.scrollTop = top;
-    var ms = opening ? 520 : 440, opt = {duration:ms, easing:'cubic-bezier(.3,0,0,1)', fill:'both'};
-    var a = page.animate({clipPath: opening ? [small, full] : [full, small]}, opt);
-    var b = cover.animate({opacity: opening ? [1, 0] : [0, 1]}, {duration: opening ? 300 : 240, delay: opening ? 40 : 60, easing:'ease', fill:'both'});
-    var t = 0, ic = page.querySelector('.page-head .ic svg');
-    if(opening){
-      t = setTimeout(function(){ topbar.classList.remove('float'); root.classList.add('vt-in'); }, 130);
-      if(ic) ic.animate({transform:['rotate(-50deg) scale(.5)', 'none']}, {duration:900, easing:'cubic-bezier(.34,1.56,.5,1)'});
-    }
-    var over = false;
-    function end(){
-      if(over) return; over = true; vtRun = null; clearTimeout(t);
-      done();
-      a.cancel(); b.cancel(); cover.remove();
-      page.classList.remove('vt-over'); root.classList.remove('vt', 'vt-in');
-      if(opening){ window.scrollTo(0,0); syncTopbar(); }
-    }
-    a.onfinish = end; vtRun = end;
-  }
-  function openTile(tile, id){
-    var page = document.getElementById(id);
-    if(vtRun) return;
-    if(!page || vtStill()){ go(id); return; }
-    homeY = window.scrollY;
-    page.classList.add('active');
-    vtPlay(page, tile, true, 0, function(){ go(id); });
-  }
-  // החלקת "חזור" באייפון כבר מגיעה עם הנפשה של המכשיר, ולכן לא מוסיפים עליה
-  window.addEventListener('popstate', function(e){ vtSkip = !!e.hasUAVisualTransition; });
-
   // ===== מעבר בין עמודים =====
   function show(id){
-    if(vtRun) vtRun();
     var target = id ? document.getElementById(id) : null;
     var item = null;
     if(target && !target.classList.contains('page')){  // קישור ישיר לפריט בתוך עמוד (למשל הודעה)
       item = target; target = target.closest('.page');
     }
     if(!target || !target.classList.contains('page')) target = document.getElementById('news');
-    // חזרה מאחד מארבעת העמודים לדף הבית: העמוד נשאר מוצג עד סוף ההתכווצות
-    var from = curPage, tile = from && target.id === 'news' && from !== target && !item && !vtSkip && !vtStill() ? tileOf(from.id) : null;
-    var fromY = window.scrollY, top = tile && homeY !== null ? homeY : 0;
-    vtSkip = false; curPage = target; if(target.id === 'news') homeY = null;
-    pages.forEach(function(p){
-      p.classList.toggle('active', p === target || (!!tile && p === from));
-      if(p !== target && !(tile && p === from)) p.classList.remove('vt-page');
-    });
-    if(tile){ document.documentElement.classList.add('vt'); from.classList.add('vt-over', 'vt-page'); target.classList.add('vt-page'); from.scrollTop = fromY; }
+    pages.forEach(function(p){ p.classList.toggle('active', p === target); });
     var navId = target.dataset.parent || target.id;    // עמוד משנה מדגיש את עמוד האב בתפריט
     if(navId === 'news' && lastNav !== 'news') pickHero();  // נכנסו לדף הבית: תמונת שער חדשה
     lastNav = navId;
@@ -378,16 +325,10 @@
         item.classList.remove('flash'); void item.offsetWidth; item.classList.add('flash');
       }, 80);
     } else {
-      window.scrollTo(0,top);
+      window.scrollTo(0,0);
       // הדפדפן קופץ לעוגן (#edu וכד') אחרי הטעינה – מחזירים לראש העמוד כדי שהכותרת תיראה
-      setTimeout(function(){ if(curPage === target) window.scrollTo(0,top); }, 0);
-      setTimeout(function(){ if(curPage === target) window.scrollTo(0,top); }, 80);
-      if(tile){
-        var tr = tile.getBoundingClientRect();
-        if(tr.bottom > 0 && tr.top < window.innerHeight) vtPlay(from, tile, false, fromY, function(){ from.classList.remove('active', 'vt-page'); });
-        else { from.classList.remove('active', 'vt-page', 'vt-over'); document.documentElement.classList.remove('vt'); }
-        syncTopbar();
-      }
+      setTimeout(function(){ window.scrollTo(0,0); }, 0);
+      setTimeout(function(){ window.scrollTo(0,0); }, 80);
     }
   }
   function go(id){
@@ -398,7 +339,7 @@
   }
   // קישורים פנימיים בתוך העמודים (למשל לעמוד משנה וחזרה)
   document.querySelectorAll('[data-goto]').forEach(function(a){
-    a.addEventListener('click', function(e){ e.preventDefault(); if(a.matches('#news a.tile')) openTile(a, a.dataset.goto); else go(a.dataset.goto); });
+    a.addEventListener('click', function(e){ e.preventDefault(); go(a.dataset.goto); });
   });
   // מעבר בין עמודים בלחיצה, גם בתצוגות שחוסמות שינוי כתובת
   // ===== מגירת התפריט =====

@@ -927,15 +927,6 @@
   .msgs details.msg .chev{transition:transform .5s cubic-bezier(.34,1.56,.5,1), border-radius .5s cubic-bezier(.34,1.56,.5,1), background-color .3s ease}
   .msgs details.msg[open]:not(.closing) .chev{border-radius:14px !important; background:#061a33 !important; color:#fff !important; box-shadow:none}
 
-  /* ===== אריח בדף הבית נפתח למסך מלא, ובחזרה העמוד מתכווץ אל האריח (הקוד ב-app.js) ===== */
-  html.vt main{z-index:41}
-  .page.vt-over{position:fixed; inset:0; overflow:hidden; background:var(--bg); padding:0 max(var(--s2), calc(50vw - 304px)); will-change:clip-path}
-  .page.active.vt-page{animation:none}
-  .vt-cover{position:fixed; inset:0; z-index:5; pointer-events:none; animation:none !important}
-  .vt-cover > .tile{position:absolute; margin:0; animation:none !important; transform:none}
-  html.vt-in .topbar .tb-title{visibility:visible !important}
-  html.vt-in .topbar .tb-home{display:grid !important}
-
   /* ===== חיצים, כפתורים ופנייה: אחידים בכל האתר ===== */
   .chev{
     width:40px !important; height:40px !important; flex:none; border-radius:50% !important; display:grid; place-items:center;
@@ -3589,6 +3580,6 @@
 </div>
 
 <!-- כל הקוד של האתר נמצא ב-app.js (נדרש בגלל מדיניות האבטחה שבראש הדף) -->
-<script src="app.js?v=38"></script>
+<script src="app.js?v=39"></script>
 </body>
 </html>
