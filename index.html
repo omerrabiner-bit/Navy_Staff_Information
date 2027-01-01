@@ -913,6 +913,29 @@
   details.msg .chev{position:absolute; left:0; top:50%; margin-top:-20px}
   details.msg.closing .chev, details.acc.closing .chev{transform:none !important}
 
+  /* הודעה פתוחה נצבעת בצהוב ומתעגלת, וחוזרת לצבע הרקע כשסוגרים. הרקע גולש 12px לצדדים, כדי שהטקסט לא יזוז */
+  .msgs details.msg, .msgs details.msg + details.msg{margin-inline:-12px; padding-inline:12px; border-top:0; border-radius:10px; transition:background-color .35s ease, border-radius .5s cubic-bezier(.34,1.56,.5,1)}
+  .msgs details.msg + details.msg::before{content:""; position:absolute; top:0; right:12px; left:12px; height:1px; background:var(--line); transition:opacity .25s ease}
+  .msgs details.msg[open]:not(.closing){
+    --text:#061a33; --muted:#33414f; --line:rgba(6,26,51,.42); --c-btn:#061a33; --c-btn-ink:#fff; --c-action:#061a33;
+    background:#ffc91f; color:#061a33; border-radius:32px;
+  }
+  .msgs details.msg[open]:not(.closing)::before, .msgs details.msg[open]:not(.closing) + details.msg::before{opacity:0}
+  .msgs details.msg h3, .msgs details.msg .date{transition:color .35s ease}
+  .msgs details.msg .msg-body{animation-fill-mode:backwards; transition:opacity .2s ease}
+  .msgs details.msg.closing .msg-body{opacity:0}
+  .msgs details.msg .chev{transition:transform .5s cubic-bezier(.34,1.56,.5,1), border-radius .5s cubic-bezier(.34,1.56,.5,1), background-color .3s ease}
+  .msgs details.msg[open]:not(.closing) .chev{border-radius:14px !important; background:#061a33 !important; color:#fff !important; box-shadow:none}
+
+  /* ===== אריח בדף הבית נפתח למסך מלא, ובחזרה העמוד מתכווץ אל האריח (הקוד ב-app.js) ===== */
+  html.vt main{z-index:41}
+  .page.vt-over{position:fixed; inset:0; overflow:hidden; background:var(--bg); padding:0 max(var(--s2), calc(50vw - 304px)); will-change:clip-path}
+  .page.active.vt-page{animation:none}
+  .vt-cover{position:fixed; inset:0; z-index:5; pointer-events:none; animation:none !important}
+  .vt-cover > .tile{position:absolute; margin:0; animation:none !important; transform:none}
+  html.vt-in .topbar .tb-title{visibility:visible !important}
+  html.vt-in .topbar .tb-home{display:grid !important}
+
   /* ===== חיצים, כפתורים ופנייה: אחידים בכל האתר ===== */
   .chev{
     width:40px !important; height:40px !important; flex:none; border-radius:50% !important; display:grid; place-items:center;
@@ -3566,6 +3589,6 @@
 </div>
 
 <!-- כל הקוד של האתר נמצא ב-app.js (נדרש בגלל מדיניות האבטחה שבראש הדף) -->
-<script src="app.js?v=37"></script>
+<script src="app.js?v=38"></script>
 </body>
 </html>
